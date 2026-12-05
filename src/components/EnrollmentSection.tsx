@@ -325,8 +325,12 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
     await auth.signOut();
   };
 
-  // Verify user role & approval, then redirect appropriately through 2FA
-  const verifyAndRedirectUser = async (user: FirebaseUser, emailForEnrollmentCheck: string) => {
+  // Verify user role & approval, then redirect appropriately (via 2FA for normal sign-in)
+  const verifyAndRedirectUser = async (
+    user: FirebaseUser,
+    emailForEnrollmentCheck: string,
+    skipTwoFactor = false
+  ) => {
     let userData: Record<string, unknown> | null = null;
 
     try {
@@ -423,8 +427,18 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
       }
     }
 
-    // Account is approved (or admin)! Launch 2FA OTP verification via official email
+    // Account is approved (or admin)!
     const targetUrl = userRole === "admin" ? "/admin" : "/dashboard";
+
+    // Google Sign-In is already verified via Google OAuth; skip 2FA OTP modal
+    if (skipTwoFactor) {
+      if (typeof window !== "undefined") {
+        sessionStorage.removeItem(PENDING_2FA_STORAGE_KEY);
+      }
+      router.push(targetUrl);
+      return;
+    }
+
     const userEmail = emailForEnrollmentCheck || user.email || "";
     const userName = (userData?.firstName as string) || user.displayName?.split(" ")[0] || "Member";
 
@@ -488,7 +502,7 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
       const result = await signInWithPopup(auth, provider);
-      await verifyAndRedirectUser(result.user, result.user.email || "");
+      await verifyAndRedirectUser(result.user, result.user.email || "", true);
     } catch (err: unknown) {
       console.error(err);
       const errorObj = err as { code?: string; message?: string };
