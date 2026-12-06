@@ -91,9 +91,10 @@ export default function FeaturedClassesPreview() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
           <div>
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/80 border border-purple-500/40 text-purple-300 text-xs font-extrabold uppercase tracking-widest mb-3 shadow-[0_0_15px_rgba(168,85,247,0.3)] backdrop-blur-md"
             >
               <Sparkles className="w-4 h-4 text-fuchsia-400" />
@@ -101,19 +102,20 @@ export default function FeaturedClassesPreview() {
             </motion.div>
 
             <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
               className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white mb-3"
             >
               Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-fuchsia-400 to-purple-500 drop-shadow-[0_0_25px_rgba(192,132,252,0.4)]">Classes</span>
             </motion.h2>
 
             <motion.p 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="text-purple-200/70 max-w-xl text-base sm:text-lg font-light leading-relaxed"
             >
               Discover our active dance programs trained by professional Sri Lankan choreographers.
@@ -121,9 +123,10 @@ export default function FeaturedClassesPreview() {
           </div>
           
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="shrink-0"
           >
             <Link 
@@ -138,9 +141,10 @@ export default function FeaturedClassesPreview() {
 
         {/* Quick Style Filter Pills Bar (Fills up empty space with sleek modern control) */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-wrap items-center gap-2.5 mb-12 pb-2 overflow-x-auto no-scrollbar"
         >
           {filterCategories.map((cat) => {
@@ -174,7 +178,7 @@ export default function FeaturedClassesPreview() {
             <h3 className="text-xl font-bold text-white mb-2 uppercase tracking-wide">Upcoming Schedule Being Finalized</h3>
             <p className="text-purple-200/60 max-w-md text-sm mb-6">Our new season studio timetables and guest choreographers will be published shortly.</p>
             <Link
-              href="/enroll"
+              href="/academy"
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider text-white bg-gradient-to-r from-purple-700 to-fuchsia-600 hover:from-purple-600 hover:to-fuchsia-500 border border-purple-400/40 shadow-lg hover:scale-105 transition-all"
             >
               <span>Join Waitlist / Enroll Early</span>
@@ -186,12 +190,12 @@ export default function FeaturedClassesPreview() {
             {(filteredClasses.length > 0 ? filteredClasses : dbClasses).map((cls, index) => {
               const classPhoto = getStyleImage(cls.style, cls.image);
               return (
-                <Link key={cls._id || index} href="/enroll" className="block h-full">
+                <Link key={cls._id || index} href="/academy" className="block h-full">
                   <motion.div
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
+                    viewport={{ once: true, amount: 0.12 }}
+                    transition={{ duration: 0.55, delay: Math.min(index * 0.06, 0.24), ease: [0.22, 1, 0.36, 1] }}
                     className="group relative rounded-3xl overflow-hidden cursor-pointer border border-purple-500/35 hover:border-purple-400 hover:shadow-[0_0_45px_rgba(168,85,247,0.5)] transition-all duration-500 h-full flex flex-col justify-end min-h-[420px] bg-[#120726] transform hover:-translate-y-1.5"
                   >
                     {/* Background Image */}

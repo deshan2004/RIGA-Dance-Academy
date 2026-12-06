@@ -177,9 +177,10 @@ export default function TroupeShowcase() {
         {/* SECTION TITLE */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/80 border border-purple-500/40 text-purple-300 text-xs font-bold tracking-widest uppercase mb-4 shadow-[0_0_20px_rgba(168,85,247,0.35)] backdrop-blur-md"
           >
             <Trophy className="w-3.5 h-3.5 text-fuchsia-400" />
@@ -187,20 +188,20 @@ export default function TroupeShowcase() {
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl sm:text-5xl font-black uppercase text-white tracking-tight mb-4"
           >
             RIGA <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-fuchsia-400 to-purple-500 drop-shadow-[0_0_25px_rgba(192,132,252,0.4)]">Dance Troupe</span> Genres
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="text-purple-200/70 text-base sm:text-lg font-light leading-relaxed"
           >
             From high-energy traditional fusion to explosive urban hip-hop and grand concert stage productions, RIGA Dance Troupe delivers unforgettable live acts.
@@ -217,10 +218,10 @@ export default function TroupeShowcase() {
               return (
                 <div key={style.id}>
                   <motion.button
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: idx * 0.08 }}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{ duration: 0.5, delay: Math.min(idx * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => {
                       if (isSelected) {
                         setMobileExpanded((prev) => !prev);
@@ -279,10 +280,10 @@ export default function TroupeShowcase() {
           {statsData.map((stat, index) => (
             <motion.div
               key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
               className="bg-gradient-to-b from-[#130728]/90 to-[#0c0419]/90 border border-purple-500/35 p-6 rounded-2xl text-center shadow-[0_0_25px_rgba(168,85,247,0.2)] hover:border-purple-400 hover:shadow-[0_0_40px_rgba(168,85,247,0.4)] transition-all duration-300 backdrop-blur-md group"
             >
               <div className="w-8 h-8 rounded-full bg-purple-950 border border-purple-500/40 mx-auto mb-3 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">

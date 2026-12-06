@@ -21,8 +21,8 @@ import {
 const navItems = [
   { 
     label: "ACADEMY", 
-    href: "/login", 
-    desc: "Student Portal & Enrollment",
+    href: "/academy", 
+    desc: "Opening Soon — Join Priority List",
     icon: Sparkles
   },
   { 
@@ -186,21 +186,18 @@ const Navbar = () => {
               })}
             </nav>
 
-            {/* DESKTOP RIGHT CTA (ON HOLD / COMING SOON) */}
+            {/* DESKTOP RIGHT CTA (REDIRECTS TO ACADEMY LAUNCHING SOON PAGE) */}
             <div className="hidden md:flex items-center gap-3 pointer-events-auto">
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                title="Join Classes — Coming Soon"
-                className="relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-[0.14em] text-purple-200/80 bg-purple-950/80 border border-purple-500/30 opacity-75 cursor-not-allowed"
+              <Link
+                href="/academy"
+                className="group relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-[0.14em] text-white bg-gradient-to-r from-purple-700 via-fuchsia-600 to-purple-800 hover:from-purple-600 hover:to-fuchsia-500 shadow-[0_0_20px_rgba(168,85,247,0.45)] hover:shadow-[0_0_30px_rgba(168,85,247,0.7)] border border-purple-400/40 hover:scale-[1.03] active:scale-[0.98] transition-all"
               >
-                <Sparkles className="w-3.5 h-3.5 text-fuchsia-400/70" />
+                <Sparkles className="w-3.5 h-3.5 text-fuchsia-300" />
                 <span>Join Classes</span>
-                <span className="px-2 py-0.5 rounded-full bg-purple-800/70 border border-purple-400/30 text-[9px] font-extrabold text-fuchsia-300 tracking-wider">
+                <span className="px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-[9px] font-extrabold text-fuchsia-200 tracking-wider">
                   Soon
                 </span>
-              </button>
+              </Link>
             </div>
 
             {/* MOBILE HAMBURGER TOGGLE BUTTON */}

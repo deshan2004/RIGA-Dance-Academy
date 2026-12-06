@@ -9,9 +9,10 @@ export default function CtaBanner() {
     <section className="py-24 relative overflow-hidden bg-[#090410]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="bg-gradient-to-br from-purple-950 via-[#1e0938] to-purple-900 rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden shadow-[0_0_50px_rgba(168,85,247,0.25)] border border-purple-500/40"
         >
           {/* Decorative Elements inside banner */}
@@ -21,9 +22,10 @@ export default function CtaBanner() {
 
           <div className="relative z-10">
             <motion.div 
-              initial={{ scale: 0.8, opacity: 0 }}
+              initial={{ scale: 0.9, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center justify-center p-3.5 bg-purple-900/60 backdrop-blur-md rounded-2xl mb-8 border border-purple-500/40 shadow-[0_0_20px_rgba(168,85,247,0.4)]"
             >
               <Sparkles className="w-8 h-8 text-fuchsia-400" />
@@ -37,7 +39,7 @@ export default function CtaBanner() {
             </p>
             
             <Link
-              href="/enroll"
+              href="/academy"
               className="inline-block bg-gradient-to-r from-purple-600 via-fuchsia-600 to-purple-700 hover:from-purple-500 hover:to-fuchsia-500 text-white font-extrabold text-base uppercase tracking-wider py-4 px-10 rounded-full transition-all transform hover:scale-105 shadow-[0_0_35px_rgba(168,85,247,0.6)] hover:shadow-[0_0_50px_rgba(232,121,249,0.8)] border border-fuchsia-400/40"
             >
               Start Your Journey Now

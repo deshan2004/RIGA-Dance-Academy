@@ -147,7 +147,7 @@ const ClassSchedule = () => {
                     </div>
 
                     <Link 
-                      href="/enroll"
+                      href="/academy"
                       className="w-full py-3 px-6 rounded-xl bg-purple-950/60 border border-purple-500/40 text-purple-200 hover:text-white hover:bg-purple-600 hover:border-purple-400 transition-all font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 group-hover:shadow-[0_0_20px_rgba(168,85,247,0.4)]"
                     >
                       <Sparkles className="w-4 h-4 text-fuchsia-400" />
