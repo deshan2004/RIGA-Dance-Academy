@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Camera, ZoomIn } from "lucide-react";
+import { ArrowRight, Camera, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import GalleryLightbox from "@/components/GalleryLightbox";
 
@@ -51,6 +51,18 @@ export default function GalleryPreview() {
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [mobileIndex, setMobileIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  const visiblePhotos = photos.slice(0, 8);
+
+  useEffect(() => {
+    if (visiblePhotos.length <= 1 || selectedIndex !== null) return;
+    const timer = setInterval(() => {
+      setMobileIndex((prev) => (prev + 1) % visiblePhotos.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [visiblePhotos.length, selectedIndex]);
 
   useEffect(() => {
     async function loadGallery() {
@@ -129,69 +141,183 @@ export default function GalleryPreview() {
           </motion.div>
         </div>
 
-        {/* Photos Grid */}
+        {/* Photos Grid (PC/Tablet) & Auto-Changing Carousel (Mobile) */}
         {loading ? (
           <div className="flex justify-center py-16">
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-purple-400"></div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {photos.slice(0, 8).map((item, idx) => (
-              <motion.div
-                key={item._id || item.id || idx}
-                initial={{ opacity: 0, y: 24, scale: 0.97, filter: "blur(6px)" }}
-                whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.65, delay: Math.min(idx * 0.05, 0.25), ease: [0.16, 1, 0.3, 1] }}
-                onClick={() => setSelectedIndex(idx)}
-                className="group relative rounded-3xl overflow-hidden cursor-pointer border border-purple-500/35 hover:border-purple-400 hover:shadow-[0_0_40px_rgba(168,85,247,0.55)] transition-all duration-500 bg-[#120726] h-[300px] flex flex-col justify-end transform hover:-translate-y-1.5"
-              >
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                  loading="lazy"
-                />
-                
-                {/* Gradient Overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07020e] via-[#07020e]/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity duration-300" />
-                <div className="absolute inset-0 bg-purple-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+          <>
+            {/* MOBILE AUTO-CHANGING SINGLE PHOTO CAROUSEL */}
+            {visiblePhotos.length > 0 && (
+              <div className="sm:hidden">
+                <div
+                  className="relative rounded-3xl overflow-hidden border border-purple-500/45 shadow-[0_0_35px_rgba(168,85,247,0.35)] bg-[#120726] h-[340px]"
+                  onTouchStart={(e) => {
+                    touchStartX.current = e.touches[0].clientX;
+                  }}
+                  onTouchEnd={(e) => {
+                    if (touchStartX.current === null || visiblePhotos.length <= 1) return;
+                    const diff = e.changedTouches[0].clientX - touchStartX.current;
+                    if (diff > 45) {
+                      setMobileIndex((prev) => (prev - 1 + visiblePhotos.length) % visiblePhotos.length);
+                    } else if (diff < -45) {
+                      setMobileIndex((prev) => (prev + 1) % visiblePhotos.length);
+                    }
+                    touchStartX.current = null;
+                  }}
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={visiblePhotos[mobileIndex]._id || visiblePhotos[mobileIndex].id || mobileIndex}
+                      initial={{ opacity: 0, scale: 1.03 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                      onClick={() => setSelectedIndex(mobileIndex)}
+                      className="absolute inset-0 cursor-pointer flex flex-col justify-end"
+                    >
+                      <Image
+                        src={visiblePhotos[mobileIndex].image}
+                        alt={visiblePhotos[mobileIndex].title}
+                        fill
+                        sizes="100vw"
+                        className="object-cover"
+                        unoptimized
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#07020e] via-[#07020e]/35 to-transparent opacity-90" />
 
-                {/* Top Category Badge */}
-                <div className="absolute top-3.5 left-3.5 z-10">
-                  <span className="px-3.5 py-1 bg-purple-950/90 backdrop-blur-md rounded-full text-[10px] font-extrabold text-purple-200 tracking-wider uppercase border border-purple-400/50 shadow-[0_0_12px_rgba(168,85,247,0.4)]">
-                    {item.category}
-                  </span>
-                </div>
+                      <div className="absolute top-3.5 left-3.5 z-10">
+                        <span className="px-3.5 py-1 bg-purple-950/90 backdrop-blur-md rounded-full text-[10px] font-extrabold text-purple-200 tracking-wider uppercase border border-purple-400/50 shadow-[0_0_12px_rgba(168,85,247,0.4)]">
+                          {visiblePhotos[mobileIndex].category}
+                        </span>
+                      </div>
 
-                {/* Top Zoom Icon */}
-                <div className="absolute top-3.5 right-3.5 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:scale-110">
-                  <div className="w-9 h-9 rounded-full bg-purple-950/90 border border-purple-400/70 flex items-center justify-center text-purple-200 shadow-[0_0_15px_rgba(168,85,247,0.5)] backdrop-blur-md">
-                    <ZoomIn className="w-4 h-4 text-fuchsia-300" />
-                  </div>
-                </div>
+                      <div className="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-purple-950/85 border border-purple-400/60 flex items-center justify-center text-fuchsia-300 backdrop-blur-md">
+                        <ZoomIn className="w-4 h-4" />
+                      </div>
 
-                {/* Content Details */}
-                <div className="relative z-10 p-5 transform group-hover:-translate-y-1 transition-transform duration-300">
-                  <h3 className="text-lg font-black text-white mb-1.5 group-hover:text-purple-300 transition-colors line-clamp-1 uppercase tracking-tight">
-                    {item.title}
-                  </h3>
-                  {item.description && (
-                    <p className="text-xs text-purple-200/80 font-light line-clamp-2 leading-relaxed">
-                      {item.description}
-                    </p>
+                      <div className="relative z-10 p-5">
+                        <h3 className="text-lg font-black text-white mb-1 line-clamp-1 uppercase tracking-tight">
+                          {visiblePhotos[mobileIndex].title}
+                        </h3>
+                        {visiblePhotos[mobileIndex].description && (
+                          <p className="text-xs text-purple-200/80 font-light line-clamp-2 leading-relaxed">
+                            {visiblePhotos[mobileIndex].description}
+                          </p>
+                        )}
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {visiblePhotos.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setMobileIndex((prev) => (prev - 1 + visiblePhotos.length) % visiblePhotos.length);
+                        }}
+                        className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/55 text-white border border-purple-400/40 backdrop-blur-md"
+                        aria-label="Previous photo"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setMobileIndex((prev) => (prev + 1) % visiblePhotos.length);
+                        }}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/55 text-white border border-purple-400/40 backdrop-blur-md"
+                        aria-label="Next photo"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </>
                   )}
                 </div>
-              </motion.div>
-            ))}
-          </div>
+
+                {/* Mobile Dots */}
+                {visiblePhotos.length > 1 && (
+                  <div className="flex items-center justify-center gap-2 mt-4">
+                    {visiblePhotos.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setMobileIndex(idx)}
+                        className={`h-2 rounded-full transition-all duration-300 ${
+                          idx === mobileIndex
+                            ? "w-6 bg-gradient-to-r from-purple-400 to-fuchsia-400 shadow-[0_0_10px_#e879f9]"
+                            : "w-2 bg-purple-800/70"
+                        }`}
+                        aria-label={`Show photo ${idx + 1}`}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* DESKTOP / TABLET GRID */}
+            <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {visiblePhotos.map((item, idx) => (
+                <motion.div
+                  key={item._id || item.id || idx}
+                  initial={{ opacity: 0, y: 24, scale: 0.97, filter: "blur(6px)" }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.65, delay: Math.min(idx * 0.05, 0.25), ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => setSelectedIndex(idx)}
+                  className="group relative rounded-3xl overflow-hidden cursor-pointer border border-purple-500/35 hover:border-purple-400 hover:shadow-[0_0_40px_rgba(168,85,247,0.55)] transition-all duration-500 bg-[#120726] h-[300px] flex flex-col justify-end transform hover:-translate-y-1.5"
+                >
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    loading="lazy"
+                  />
+                  
+                  {/* Gradient Overlays */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07020e] via-[#07020e]/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-purple-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+
+                  {/* Top Category Badge */}
+                  <div className="absolute top-3.5 left-3.5 z-10">
+                    <span className="px-3.5 py-1 bg-purple-950/90 backdrop-blur-md rounded-full text-[10px] font-extrabold text-purple-200 tracking-wider uppercase border border-purple-400/50 shadow-[0_0_12px_rgba(168,85,247,0.4)]">
+                      {item.category}
+                    </span>
+                  </div>
+
+                  {/* Top Zoom Icon */}
+                  <div className="absolute top-3.5 right-3.5 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:scale-110">
+                    <div className="w-9 h-9 rounded-full bg-purple-950/90 border border-purple-400/70 flex items-center justify-center text-purple-200 shadow-[0_0_15px_rgba(168,85,247,0.5)] backdrop-blur-md">
+                      <ZoomIn className="w-4 h-4 text-fuchsia-300" />
+                    </div>
+                  </div>
+
+                  {/* Content Details */}
+                  <div className="relative z-10 p-5 transform group-hover:-translate-y-1 transition-transform duration-300">
+                    <h3 className="text-lg font-black text-white mb-1.5 group-hover:text-purple-300 transition-colors line-clamp-1 uppercase tracking-tight">
+                      {item.title}
+                    </h3>
+                    {item.description && (
+                      <p className="text-xs text-purple-200/80 font-light line-clamp-2 leading-relaxed">
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </>
         )}
 
         {/* Interactive Lightbox Modal */}
         <GalleryLightbox
-          photos={photos.slice(0, 8)}
+          photos={visiblePhotos}
           selectedIndex={selectedIndex}
           onClose={() => setSelectedIndex(null)}
           onSelectIndex={setSelectedIndex}
