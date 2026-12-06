@@ -484,7 +484,11 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
         errorObj.code === "auth/user-not-found" ||
         errorObj.code === "auth/wrong-password"
       ) {
-        setStatus({ type: "error", message: "Invalid email or password. Please verify your credentials." });
+        setStatus({
+          type: "error",
+          message:
+            "Invalid email or password. If you previously signed in with Google using this email, please use 'Sign In with Google' or click 'Forgot Password?' to set a password.",
+        });
       } else {
         setStatus({ type: "error", message: errorObj.message || "Sign In failed. Please try again." });
       }
@@ -632,7 +636,18 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
       } catch (authErr: unknown) {
         const errorObj = authErr as { code?: string; message?: string };
         if (errorObj.code === "auth/email-already-in-use") {
-          // Email already registered in Firebase Auth, proceed to save enrollment
+          // Verify whether the entered password matches the existing account
+          try {
+            await signInWithEmailAndPassword(auth, formData.email, formData.password);
+          } catch {
+            setStatus({
+              type: "error",
+              message:
+                "This email is already registered with a different password or Google Sign-In. Please enter your existing password, use 'Forgot Password?', or sign in with Google.",
+            });
+            setSignupLoading(false);
+            return;
+          }
         } else {
           throw authErr;
         }
