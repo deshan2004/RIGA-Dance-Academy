@@ -414,20 +414,22 @@ export default function StudentDashboard() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                  className={`relative py-3 sm:py-3.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2.5 whitespace-nowrap cursor-pointer select-none group ${
+                  className={`relative min-w-0 py-2.5 sm:py-3.5 px-2.5 sm:px-4 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-black uppercase tracking-normal sm:tracking-wider transition-all duration-300 flex items-center justify-start sm:justify-center gap-2 sm:gap-2.5 cursor-pointer select-none group overflow-hidden ${
+                    tab.id === "profile" ? "col-span-2 sm:col-span-1" : ""
+                  } ${
                     isActive
                       ? "text-white shadow-[0_0_25px_rgba(168,85,247,0.55)] border border-fuchsia-300/80 bg-gradient-to-r from-purple-700 via-fuchsia-600 to-purple-700"
                       : "text-purple-300/70 hover:text-white bg-purple-950/20 hover:bg-purple-900/40 border border-transparent hover:border-purple-600/40"
                   }`}
                 >
-                  <div className={`p-1.5 rounded-lg transition-colors ${
+                  <div className={`p-1.5 rounded-lg shrink-0 transition-colors ${
                     isActive ? "bg-white/20 text-white" : "bg-purple-900/40 text-fuchsia-400 group-hover:text-white group-hover:bg-purple-800/60"
                   }`}>
                     <Icon className="w-4 h-4" />
                   </div>
-                  <div className="flex flex-col text-left">
+                  <div className="flex flex-col text-left min-w-0">
                     <span className="text-[9px] text-fuchsia-300/70 font-semibold leading-tight">Step {tab.step}</span>
-                    <span className="leading-tight font-extrabold">{tab.label}</span>
+                    <span className="leading-tight font-extrabold break-words">{tab.label}</span>
                   </div>
                 </button>
               );
@@ -446,14 +448,14 @@ export default function StudentDashboard() {
             animate={{ opacity: 1, y: 0 }}
             className="space-y-6"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="text-xl font-extrabold uppercase tracking-wider text-white">Enrolled Dance Classes</h2>
                 <p className="text-xs text-purple-300/70 font-light">Your approved class registrations & studio timetable</p>
               </div>
               <Link
                 href="/enroll"
-                className="py-2.5 px-5 rounded-xl bg-purple-950 border border-purple-700 hover:border-fuchsia-400 text-fuchsia-300 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-sm"
+                className="self-start sm:self-auto py-2.5 px-5 rounded-xl bg-purple-950 border border-purple-700 hover:border-fuchsia-400 text-fuchsia-300 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-sm shrink-0"
               >
                 <Sparkles className="w-4 h-4 text-fuchsia-400" />
                 <span>Enroll in Another Class</span>

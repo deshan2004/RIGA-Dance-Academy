@@ -599,11 +599,8 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
     setSignupLoading(true);
     setStatus({ type: null, message: "" });
 
-    if (formData.password !== confirmPassword) {
-      setStatus({
-        type: "error",
-        message: "Passwords do not match. Please verify your password entry.",
-      });
+    if (!validateStep1()) {
+      setSignupStep(1);
       setSignupLoading(false);
       return;
     }
@@ -759,12 +756,12 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
             <button
               type="button"
               onClick={() => { setActiveTab("signin"); setStatus({ type: null, message: "" }); }}
-              className={`relative flex-1 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider transition-colors z-10 flex items-center justify-center gap-2 ${
+              className={`relative flex-1 min-w-0 py-3 sm:py-3.5 px-2.5 sm:px-4 rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-normal sm:tracking-wider transition-colors z-10 flex items-center justify-center gap-1.5 sm:gap-2 ${
                 activeTab === "signin" ? "text-white" : "text-purple-300/60 hover:text-purple-200"
               }`}
             >
-              <LogIn className="w-4 h-4 text-fuchsia-400" />
-              Sign In (Member)
+              <LogIn className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-fuchsia-400 shrink-0" />
+              <span className="leading-tight text-center">Sign In (Member)</span>
               {activeTab === "signin" && (
                 <motion.div
                   layoutId="activeTabIndicator"
@@ -777,12 +774,12 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
             <button
               type="button"
               onClick={() => { setActiveTab("signup"); setStatus({ type: null, message: "" }); }}
-              className={`relative flex-1 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider transition-colors z-10 flex items-center justify-center gap-2 ${
+              className={`relative flex-1 min-w-0 py-3 sm:py-3.5 px-2.5 sm:px-4 rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-normal sm:tracking-wider transition-colors z-10 flex items-center justify-center gap-1.5 sm:gap-2 ${
                 activeTab === "signup" ? "text-white" : "text-purple-300/60 hover:text-purple-200"
               }`}
             >
-              <UserPlus className="w-4 h-4 text-fuchsia-400" />
-              New Registration
+              <UserPlus className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-fuchsia-400 shrink-0" />
+              <span className="leading-tight text-center">New Registration</span>
               {activeTab === "signup" && (
                 <motion.div
                   layoutId="activeTabIndicator"
@@ -978,8 +975,8 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
                   {/* Step 1 Circle */}
                   <button 
                     type="button"
-                    onClick={() => setSignupStep(1)}
-                    className={`w-9 h-9 rounded-full flex items-center justify-center font-black text-xs transition-all ${
+                    onClick={() => { setStatus({ type: null, message: "" }); setSignupStep(1); }}
+                    className={`w-9 h-9 rounded-full flex items-center justify-center font-black text-xs transition-all cursor-pointer ${
                       signupStep >= 1 
                         ? "bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)] border border-fuchsia-400/50" 
                         : "bg-[#080312] text-purple-400/60 border border-purple-900/60"
@@ -991,8 +988,8 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
                   {/* Step 2 Circle */}
                   <button 
                     type="button"
-                    onClick={() => { if (validateStep1()) setSignupStep(2); }}
-                    className={`w-9 h-9 rounded-full flex items-center justify-center font-black text-xs transition-all ${
+                    onClick={() => { setStatus({ type: null, message: "" }); setSignupStep(2); }}
+                    className={`w-9 h-9 rounded-full flex items-center justify-center font-black text-xs transition-all cursor-pointer ${
                       signupStep >= 2 
                         ? "bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)] border border-fuchsia-400/50" 
                         : "bg-[#080312] text-purple-400/60 border border-purple-900/60"
@@ -1004,8 +1001,8 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
                   {/* Step 3 Circle */}
                   <button 
                     type="button"
-                    onClick={() => { if (validateStep1()) setSignupStep(3); }}
-                    className={`w-9 h-9 rounded-full flex items-center justify-center font-black text-xs transition-all ${
+                    onClick={() => { setStatus({ type: null, message: "" }); setSignupStep(3); }}
+                    className={`w-9 h-9 rounded-full flex items-center justify-center font-black text-xs transition-all cursor-pointer ${
                       signupStep === 3 
                         ? "bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)] border border-fuchsia-400/50" 
                         : "bg-[#080312] text-purple-400/60 border border-purple-900/60"
@@ -1016,9 +1013,9 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
                 </div>
 
                 <div className="flex justify-between text-[11px] font-bold text-purple-300/70 uppercase tracking-wider px-1">
-                  <span className={signupStep === 1 ? "text-fuchsia-300" : ""}>1. Student Details</span>
-                  <span className={signupStep === 2 ? "text-fuchsia-300" : ""}>2. Program Style</span>
-                  <span className={signupStep === 3 ? "text-fuchsia-300" : ""}>3. Bank Deposit & Slip</span>
+                  <button type="button" onClick={() => { setStatus({ type: null, message: "" }); setSignupStep(1); }} className={`cursor-pointer hover:text-fuchsia-200 transition-colors ${signupStep === 1 ? "text-fuchsia-300" : ""}`}>1. Student Details</button>
+                  <button type="button" onClick={() => { setStatus({ type: null, message: "" }); setSignupStep(2); }} className={`cursor-pointer hover:text-fuchsia-200 transition-colors ${signupStep === 2 ? "text-fuchsia-300" : ""}`}>2. Program Style</button>
+                  <button type="button" onClick={() => { setStatus({ type: null, message: "" }); setSignupStep(3); }} className={`cursor-pointer hover:text-fuchsia-200 transition-colors ${signupStep === 3 ? "text-fuchsia-300" : ""}`}>3. Bank Deposit &amp; Slip</button>
                 </div>
               </div>
 
@@ -1197,7 +1194,7 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
 
                     <button
                       type="button"
-                      onClick={() => { if (validateStep1()) setSignupStep(2); }}
+                      onClick={() => { setStatus({ type: null, message: "" }); setSignupStep(2); }}
                       className="w-full py-4 px-8 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-purple-700 hover:from-purple-500 hover:to-fuchsia-500 text-white font-black text-xs uppercase tracking-widest transition-all transform hover:-translate-y-0.5 shadow-[0_0_25px_rgba(168,85,247,0.4)] hover:shadow-[0_0_40px_rgba(232,121,249,0.7)] flex items-center justify-center gap-2 mt-6 cursor-pointer"
                     >
                       <span>Next: Select Dance Program</span>
