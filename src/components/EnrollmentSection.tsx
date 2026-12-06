@@ -1327,8 +1327,6 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
                         >
                           <option value="Battaramulla Main Studio - Weekend Morning">Battaramulla Main Studio - Weekend Morning</option>
                           <option value="Battaramulla Main Studio - Weekday Evening">Battaramulla Main Studio - Weekday Evening</option>
-                          <option value="Kandy Studio - Saturday Morning">Kandy Studio - Saturday Morning</option>
-                          <option value="Galle Studio - Sunday Afternoon">Galle Studio - Sunday Afternoon</option>
                         </select>
                       </div>
                     </div>
