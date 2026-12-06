@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "lucide-react";
@@ -29,7 +30,12 @@ export default function GalleryLightbox({
 }: GalleryLightboxProps) {
   const [isZoomed, setIsZoomed] = useState(false);
   const [direction, setDirection] = useState(0);
+  const [mounted, setMounted] = useState(false);
   const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const isOpen = selectedIndex !== null && selectedIndex >= 0 && selectedIndex < photos.length;
   const currentPhoto = isOpen ? photos[selectedIndex] : null;
@@ -63,7 +69,9 @@ export default function GalleryLightbox({
     setIsZoomed(false);
   }, [selectedIndex]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && currentPhoto && selectedIndex !== null && (
         <motion.div
@@ -72,7 +80,7 @@ export default function GalleryLightbox({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 sm:p-6 backdrop-blur-xl"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-3 sm:p-6 backdrop-blur-xl"
         >
           <motion.div
             initial={{ scale: 0.94, opacity: 0, y: 12 }}
@@ -90,7 +98,7 @@ export default function GalleryLightbox({
               else if (diff < -50) goNext();
               touchStartX.current = null;
             }}
-            className="relative bg-[#120726] border border-purple-500/45 rounded-3xl max-w-5xl w-full overflow-hidden shadow-[0_0_70px_rgba(168,85,247,0.45)] flex flex-col"
+            className="relative bg-[#120726] border border-purple-500/45 rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-[0_0_70px_rgba(168,85,247,0.45)] flex flex-col"
           >
             {/* Top Controls Bar */}
             <div className="absolute top-3 left-3 right-3 z-30 flex items-center justify-between pointer-events-none">
@@ -120,7 +128,7 @@ export default function GalleryLightbox({
             </div>
 
             {/* Image Stage with Blurred Ambient Backdrop */}
-            <div className="relative w-full h-[52vh] sm:h-[62vh] bg-[#07020e] flex items-center justify-center overflow-hidden select-none">
+            <div className="relative w-full h-[46vh] sm:h-[58vh] shrink-0 bg-[#07020e] flex items-center justify-center overflow-hidden select-none">
               {/* Soft blurred photo backdrop */}
               <Image
                 src={currentPhoto.image}
@@ -225,6 +233,7 @@ export default function GalleryLightbox({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

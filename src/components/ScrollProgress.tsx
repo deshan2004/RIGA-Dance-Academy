@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 export default function ScrollProgress() {
@@ -9,6 +10,15 @@ export default function ScrollProgress() {
     damping: 24,
     restDelta: 0.001,
   });
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && !window.location.hash) {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, []);
 
   return (
     <motion.div
