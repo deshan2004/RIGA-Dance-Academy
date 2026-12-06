@@ -26,7 +26,6 @@ export default function JsonLd() {
         email: "inforigadance@gmail.com",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "123 Dance Studio Road",
           addressLocality: "Battaramulla",
           addressRegion: "Western Province",
           postalCode: "10120",

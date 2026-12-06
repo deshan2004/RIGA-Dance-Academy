@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact RIGA Dance Academy | Battaramulla, Sri Lanka",
     description:
-      "Get in touch with us at 123 Dance Studio Road, Battaramulla. Call +94 76 340 1285 or email inforigadance@gmail.com.",
+      "Get in touch with us in Battaramulla, Sri Lanka. Call +94 76 340 1285 or email inforigadance@gmail.com.",
     url: "/contact",
   },
 };
