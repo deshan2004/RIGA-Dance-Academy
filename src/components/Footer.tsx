@@ -26,7 +26,7 @@ const Footer = () => {
                 R
               </div>
               <span className="text-2xl font-extrabold tracking-widest text-metallic-purple uppercase">
-                RIGA <span className="text-purple-400 font-light text-sm tracking-normal block -mt-1 opacity-90">Dance Academy</span>
+                RIGA <span className="text-purple-400 font-light text-sm tracking-normal block -mt-1 opacity-90">Dance Troupe and Academy</span>
               </span>
             </Link>
             <p className="text-purple-200/60 text-sm leading-relaxed">
@@ -158,7 +158,7 @@ const Footer = () => {
 
         <div className="border-t border-purple-900/40 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-purple-300/50 text-xs">
-            © {new Date().getFullYear()} RIGA Dance Academy. All rights reserved.
+            © {new Date().getFullYear()} RIGA Dance Troupe and Academy. All rights reserved.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0 text-xs">
             <Link href="/privacy-policy" className="text-purple-300/50 hover:text-purple-200 transition-colors">Privacy Policy</Link>

@@ -131,9 +131,9 @@ const Navbar = () => {
             <Link 
               href="/" 
               className="group flex items-center gap-3 relative z-10 pointer-events-auto"
-              aria-label="RIGA Dance Academy Home"
+              aria-label="RIGA Dance Troupe and Academy Home"
             >
-              <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-purple-900/80 to-purple-700/40 p-1 border border-purple-500/40 group-hover:border-purple-300 transition-all shadow-[0_0_15px_rgba(168,85,247,0.35)] flex items-center justify-center">
+              <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-purple-900/80 to-purple-700/40 p-1 border border-purple-500/40 group-hover:border-purple-300 transition-all shadow-[0_0_15px_rgba(168,85,247,0.35)] flex items-center justify-center shrink-0">
                 <Image
                   src="/images/riga-original-transparent.png"
                   alt="RIGA"
@@ -146,8 +146,8 @@ const Navbar = () => {
                 <span className="text-lg sm:text-xl font-black tracking-widest text-metallic-purple uppercase group-hover:text-white transition-colors leading-none">
                   RIGA
                 </span>
-                <span className="text-[10px] sm:text-xs font-semibold tracking-wider text-purple-300/80 uppercase">
-                  Dance Academy
+                <span className="text-[9px] sm:text-[10px] font-semibold tracking-wider text-purple-300/80 uppercase">
+                  Dance Troupe and Academy
                 </span>
               </div>
             </Link>
@@ -186,16 +186,21 @@ const Navbar = () => {
               })}
             </nav>
 
-            {/* DESKTOP RIGHT CTA (ALWAYS NORMAL PUBLIC JOIN CLASSES) */}
+            {/* DESKTOP RIGHT CTA (ON HOLD / COMING SOON) */}
             <div className="hidden md:flex items-center gap-3 pointer-events-auto">
-              <Link
-                href="/login"
-                className="group relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-[0.16em] text-white bg-gradient-to-r from-purple-700 via-fuchsia-600 to-purple-800 hover:from-purple-600 hover:to-fuchsia-500 shadow-[0_0_20px_rgba(168,85,247,0.45)] hover:shadow-[0_0_30px_rgba(168,85,247,0.7)] border border-purple-400/40 hover:scale-[1.03] active:scale-[0.98] transition-all"
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                title="Join Classes — Coming Soon"
+                className="relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-[0.14em] text-purple-200/80 bg-purple-950/80 border border-purple-500/30 opacity-75 cursor-not-allowed"
               >
-                <Sparkles className="w-3.5 h-3.5 text-fuchsia-300" />
+                <Sparkles className="w-3.5 h-3.5 text-fuchsia-400/70" />
                 <span>Join Classes</span>
-                <ArrowRight className="w-3 h-3 text-white group-hover:translate-x-0.5 transition-transform" />
-              </Link>
+                <span className="px-2 py-0.5 rounded-full bg-purple-800/70 border border-purple-400/30 text-[9px] font-extrabold text-fuchsia-300 tracking-wider">
+                  Soon
+                </span>
+              </button>
             </div>
 
             {/* MOBILE HAMBURGER TOGGLE BUTTON */}
@@ -272,8 +277,8 @@ const Navbar = () => {
                     <span className="text-xl font-black tracking-widest text-metallic-purple uppercase block leading-none">
                       RIGA
                     </span>
-                    <span className="text-[10px] font-semibold tracking-wider text-purple-300/80 uppercase">
-                      Dance Academy
+                    <span className="text-[9px] font-semibold tracking-wider text-purple-300/80 uppercase">
+                      Dance Troupe and Academy
                     </span>
                   </div>
                 </Link>
@@ -349,7 +354,7 @@ const Navbar = () => {
               {/* Drawer Bottom Footer */}
               <div className="relative z-10 px-6 pb-6 text-center">
                 <p className="text-[10px] text-purple-300/40 tracking-wider">
-                  © {new Date().getFullYear()} RIGA Dance Academy. All rights reserved.
+                  © {new Date().getFullYear()} RIGA Dance Troupe and Academy. All rights reserved.
                 </p>
               </div>
 

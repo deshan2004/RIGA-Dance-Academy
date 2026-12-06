@@ -110,16 +110,22 @@ const Hero = () => {
             </span>
           </Link>
 
-          {/* SECONDARY CTA: JOIN ACADEMY CLASSES */}
-          <Link
-            href="/login"
-            className="group relative inline-flex items-center justify-center px-5 py-3.5 sm:px-9 sm:py-4.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-purple-100 transition-all duration-300 bg-purple-950/70 hover:bg-purple-900/60 border border-purple-500/50 hover:border-purple-300/80 backdrop-blur-xl shadow-[0_0_20px_rgba(168,85,247,0.25)] hover:shadow-[0_0_35px_rgba(192,132,252,0.5)] hover:text-white hover:scale-[1.02] active:scale-[0.98] w-full sm:w-auto"
+          {/* SECONDARY CTA: JOIN ACADEMY CLASSES (ON HOLD / COMING SOON) */}
+          <button
+            type="button"
+            disabled
+            aria-disabled="true"
+            title="Join Academy Classes — Coming Soon"
+            className="relative inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:px-8 sm:py-4.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-purple-200/80 bg-purple-950/60 border border-purple-500/35 backdrop-blur-xl opacity-75 cursor-not-allowed w-full sm:w-auto"
           >
-            <span className="p-1 sm:p-1.5 rounded-full bg-purple-500/25 border border-purple-400/40 mr-2.5 sm:mr-3 group-hover:scale-110 group-hover:bg-purple-500/40 group-hover:rotate-12 transition-all shadow-[0_0_10px_rgba(168,85,247,0.4)]">
-              <GraduationCap className="w-3.5 h-3.5 text-fuchsia-300" />
+            <span className="p-1 sm:p-1.5 rounded-full bg-purple-500/20 border border-purple-400/30">
+              <GraduationCap className="w-3.5 h-3.5 text-fuchsia-300/80" />
             </span>
             <span>Join Academy Classes</span>
-          </Link>
+            <span className="px-2 py-0.5 rounded-full bg-purple-800/70 border border-purple-400/30 text-[9px] sm:text-[10px] font-black text-fuchsia-300 tracking-wider">
+              Coming Soon
+            </span>
+          </button>
         </motion.div>
 
       </div>
