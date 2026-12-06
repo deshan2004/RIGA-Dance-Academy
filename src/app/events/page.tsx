@@ -278,6 +278,8 @@ Please share a customized quotation, troupe availability, and booking procedure.
             className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-6 relative z-20"
           >
             {[
+              { label: "MULTI-GENRE FUSION", icon: Sparkles, color: "text-fuchsia-400" },
+              { label: "TRADITIONAL & FIRE LIGHTING", icon: Flame, color: "text-amber-400" },
               { label: "TRADITIONAL", icon: Sparkles, color: "text-amber-400" },
               { label: "LATIN", icon: Flame, color: "text-rose-400" },
               { label: "FREESTYLE", icon: Zap, color: "text-fuchsia-400" },

@@ -40,75 +40,25 @@ interface UserData {
   [key: string]: unknown;
 }
 
-const MOCK_PRACTICE_VIDEOS = [
-  {
-    id: "1",
-    title: "Kandyan Traditional - Fundamental Footwork & Thaithom Exercises",
-    style: "Kandyan Traditional",
-    duration: "18 mins",
-    instructor: "Guru K. Jayawardena",
-    thumbnail: "https://images.unsplash.com/photo-1542838686-37ed7a956140?auto=format&fit=crop&q=80",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    desc: "Master the foundational posture, hand movements (Hastaha), and rhythmic footwork patterns for Kandyan dance.",
-  },
-  {
-    id: "2",
-    title: "Urban Hip-Hop - Groove Isolation & Stage Choreography #1",
-    style: "Urban Hip-Hop",
-    duration: "15 mins",
-    instructor: "Alex V. (Street Dance Director)",
-    thumbnail: "https://images.unsplash.com/photo-1535525153412-5a42439a6e0c?auto=format&fit=crop&q=80",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    desc: "Step-by-step breakdown of isolation drills, bounces, and high-energy stage choreography.",
-  },
-  {
-    id: "3",
-    title: "Low-Country Pahatharata - Traditional Mask Ritual Rhythm",
-    style: "Pahatharata Low-Country",
-    duration: "22 mins",
-    instructor: "Gurunnanse P. Silva",
-    thumbnail: "https://images.unsplash.com/photo-1533147670608-2a2f9776d3ac?auto=format&fit=crop&q=80",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    desc: "Authentic low-country footwork, body sway, and traditional drum rhythm synchronization.",
-  },
-  {
-    id: "4",
-    title: "Contemporary Flow - Fluid Transitions & Floorwork Routine",
-    style: "Contemporary Flow",
-    duration: "20 mins",
-    instructor: "Maya S.",
-    thumbnail: "https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&q=80",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    desc: "Lyrical floor transitions, emotional expression, and breath-control movement exercises.",
-  },
-];
+interface PracticeVideo {
+  id: string;
+  title: string;
+  style: string;
+  duration: string;
+  instructor: string;
+  thumbnail: string;
+  videoUrl: string;
+  desc: string;
+}
 
-const MOCK_ANNOUNCEMENTS = [
-  {
-    id: "ann-1",
-    title: "RIGA Annual Grand Stage Showcase 2026 - Rehearsal Schedule",
-    tag: "IMPORTANT EVENT",
-    tagColor: "bg-fuchsia-950 text-fuchsia-300 border-fuchsia-700/60",
-    date: "October 15, 2026",
-    desc: "All approved students across Colombo & Kandy studios are requested to attend the main stage rehearsal on Saturday at Nelum Pokuna Theatre.",
-  },
-  {
-    id: "ann-2",
-    title: "Masterclass with Guest International Hip-Hop Choreographer",
-    tag: "SPECIAL WORKSHOP",
-    tagColor: "bg-purple-950 text-purple-300 border-purple-700/60",
-    date: "November 02, 2026",
-    desc: "Exclusive 2-day urban street dance workshop for RIGA academy members. Limited slots available.",
-  },
-  {
-    id: "ann-3",
-    title: "Monthly Bank Deposit Receipt Submission Reminder",
-    tag: "ACADEMY NOTICE",
-    tagColor: "bg-amber-950 text-amber-300 border-amber-700/60",
-    date: "Monthly Reminder",
-    desc: "Please ensure your monthly class fee bank deposit slips are uploaded to the Payments section of your student portal by the 5th of every month.",
-  },
-];
+interface AnnouncementItem {
+  id: string;
+  title: string;
+  tag: string;
+  tagColor: string;
+  date: string;
+  desc: string;
+}
 
 export default function StudentDashboard() {
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
@@ -142,8 +92,8 @@ export default function StudentDashboard() {
   
   // Dynamic Videos, Announcements & Admin Classes state
   const [adminClasses, setAdminClasses] = useState<Array<{ title: string; style: string; day: string; time: string; instructor_name: string; hall_no: string; }>>([]);
-  const [practiceVideos, setPracticeVideos] = useState<typeof MOCK_PRACTICE_VIDEOS>(MOCK_PRACTICE_VIDEOS);
-  const [announcementsList, setAnnouncementsList] = useState<typeof MOCK_ANNOUNCEMENTS>(MOCK_ANNOUNCEMENTS);
+  const [practiceVideos, setPracticeVideos] = useState<PracticeVideo[]>([]);
+  const [announcementsList, setAnnouncementsList] = useState<AnnouncementItem[]>([]);
 
   // Profile form state
   const [firstName, setFirstName] = useState("");
@@ -154,7 +104,7 @@ export default function StudentDashboard() {
   const [updateMessage, setUpdateMessage] = useState({ type: "", text: "" });
 
   // Modal / Preview state
-  const [activeVideo, setActiveVideo] = useState<(typeof MOCK_PRACTICE_VIDEOS)[0] | null>(null);
+  const [activeVideo, setActiveVideo] = useState<PracticeVideo | null>(null);
   const [viewSlipImage, setViewSlipImage] = useState<string | null>(null);
   const [copiedAccount, setCopiedAccount] = useState(false);
 
@@ -192,7 +142,7 @@ export default function StudentDashboard() {
       try {
         const resV = await fetch("/api/videos");
         const dataV = await resV.json();
-        if (isMounted && dataV.success && Array.isArray(dataV.data) && dataV.data.length > 0) {
+        if (isMounted && dataV.success && Array.isArray(dataV.data)) {
           setPracticeVideos(dataV.data);
         }
       } catch {}
@@ -200,7 +150,7 @@ export default function StudentDashboard() {
       try {
         const resA = await fetch("/api/announcements");
         const dataA = await resA.json();
-        if (isMounted && dataA.success && Array.isArray(dataA.data) && dataA.data.length > 0) {
+        if (isMounted && dataA.success && Array.isArray(dataA.data)) {
           setAnnouncementsList(dataA.data);
         }
       } catch {}
@@ -738,56 +688,68 @@ export default function StudentDashboard() {
               <p className="text-xs text-purple-300/70 font-light">Exclusive choreography video tutorials & rhythmic practice guides for enrolled students</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {practiceVideos.map((vid) => (
-                <div 
-                  key={vid.id}
-                  className="bg-[#120726]/90 border border-purple-900/60 rounded-3xl overflow-hidden shadow-[0_0_30px_rgba(9,4,16,0.9)] group hover:border-purple-600/70 transition-all flex flex-col justify-between"
-                >
-                  <div className="relative h-48 w-full overflow-hidden">
-                    <Image src={vid.thumbnail} alt={vid.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" unoptimized />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#120726] via-[#120726]/40 to-transparent" />
-                    
-                    {/* Play Overlay Button */}
-                    <button
-                      onClick={() => setActiveVideo(vid)}
-                      className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-purple-950/40 transition-colors cursor-pointer"
-                    >
-                      <div className="w-12 h-12 rounded-full bg-fuchsia-600 text-white flex items-center justify-center shadow-[0_0_25px_rgba(232,121,249,0.8)] group-hover:scale-110 transition-transform">
-                        <Play className="w-5 h-5 fill-white ml-0.5" />
-                      </div>
-                    </button>
-
-                    <div className="absolute top-3 right-3 bg-purple-950/90 text-fuchsia-300 border border-purple-700/60 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase">
-                      {vid.duration}
-                    </div>
-                  </div>
-
-                  <div className="p-5">
-                    <span className="text-[10px] text-fuchsia-400 uppercase font-bold tracking-widest block mb-1">
-                      {vid.style}
-                    </span>
-                    <h3 className="text-base font-bold text-white mb-2 line-clamp-2">
-                      {vid.title}
-                    </h3>
-                    <p className="text-xs text-purple-300/70 font-light mb-4 line-clamp-2">
-                      {vid.desc}
-                    </p>
-
-                    <div className="flex items-center justify-between pt-3 border-t border-purple-900/50">
-                      <span className="text-[11px] text-purple-400 font-semibold">{vid.instructor}</span>
+            {practiceVideos.length === 0 ? (
+              <div className="bg-[#120726]/80 border border-purple-900/60 rounded-3xl p-12 text-center shadow-xl">
+                <div className="w-16 h-16 bg-purple-950 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-purple-800">
+                  <Video className="w-8 h-8 text-fuchsia-400" />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-1">No Practice Videos Available Yet</h3>
+                <p className="text-xs text-purple-300/70 max-w-md mx-auto">
+                  Practice videos and choreography tutorials uploaded by RIGA instructors will appear here.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {practiceVideos.map((vid) => (
+                  <div 
+                    key={vid.id}
+                    className="bg-[#120726]/90 border border-purple-900/60 rounded-3xl overflow-hidden shadow-[0_0_30px_rgba(9,4,16,0.9)] group hover:border-purple-600/70 transition-all flex flex-col justify-between"
+                  >
+                    <div className="relative h-48 w-full overflow-hidden">
+                      <Image src={vid.thumbnail} alt={vid.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" unoptimized />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#120726] via-[#120726]/40 to-transparent" />
+                      
+                      {/* Play Overlay Button */}
                       <button
                         onClick={() => setActiveVideo(vid)}
-                        className="py-2 px-4 rounded-xl bg-gradient-to-r from-purple-700 to-fuchsia-700 text-white font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity flex items-center gap-1.5"
+                        className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-purple-950/40 transition-colors cursor-pointer"
                       >
-                        <Play className="w-3.5 h-3.5 fill-white" />
-                        <span>Watch Video</span>
+                        <div className="w-12 h-12 rounded-full bg-fuchsia-600 text-white flex items-center justify-center shadow-[0_0_25px_rgba(232,121,249,0.8)] group-hover:scale-110 transition-transform">
+                          <Play className="w-5 h-5 fill-white ml-0.5" />
+                        </div>
                       </button>
+
+                      <div className="absolute top-3 right-3 bg-purple-950/90 text-fuchsia-300 border border-purple-700/60 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase">
+                        {vid.duration}
+                      </div>
+                    </div>
+
+                    <div className="p-5">
+                      <span className="text-[10px] text-fuchsia-400 uppercase font-bold tracking-widest block mb-1">
+                        {vid.style}
+                      </span>
+                      <h3 className="text-base font-bold text-white mb-2 line-clamp-2">
+                        {vid.title}
+                      </h3>
+                      <p className="text-xs text-purple-300/70 font-light mb-4 line-clamp-2">
+                        {vid.desc}
+                      </p>
+
+                      <div className="flex items-center justify-between pt-3 border-t border-purple-900/50">
+                        <span className="text-[11px] text-purple-400 font-semibold">{vid.instructor}</span>
+                        <button
+                          onClick={() => setActiveVideo(vid)}
+                          className="py-2 px-4 rounded-xl bg-gradient-to-r from-purple-700 to-fuchsia-700 text-white font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity flex items-center gap-1.5"
+                        >
+                          <Play className="w-3.5 h-3.5 fill-white" />
+                          <span>Watch Video</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </motion.div>
         )}
 
@@ -805,24 +767,36 @@ export default function StudentDashboard() {
               <p className="text-xs text-purple-300/70 font-light">Official announcements, upcoming rehearsals & workshop notices from RIGA Management</p>
             </div>
 
-            <div className="space-y-4">
-              {announcementsList.map((ann) => (
-                <div 
-                  key={ann.id}
-                  className="p-6 rounded-3xl bg-[#120726]/90 border border-purple-900/60 shadow-[0_0_30px_rgba(9,4,16,0.9)] hover:border-purple-600/70 transition-all"
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${ann.tagColor}`}>
-                      {ann.tag}
-                    </span>
-                    <span className="text-xs text-purple-400/80 font-semibold">{ann.date}</span>
-                  </div>
-
-                  <h3 className="text-lg font-bold text-white mb-2">{ann.title}</h3>
-                  <p className="text-xs text-purple-200/80 font-light leading-relaxed">{ann.desc}</p>
+            {announcementsList.length === 0 ? (
+              <div className="bg-[#120726]/80 border border-purple-900/60 rounded-3xl p-12 text-center shadow-xl">
+                <div className="w-16 h-16 bg-purple-950 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-purple-800">
+                  <Bell className="w-8 h-8 text-fuchsia-400" />
                 </div>
-              ))}
-            </div>
+                <h3 className="text-lg font-bold text-white mb-1">No Announcements Yet</h3>
+                <p className="text-xs text-purple-300/70 max-w-md mx-auto">
+                  Official academy notices, rehearsal schedules, and workshop updates will appear here.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {announcementsList.map((ann) => (
+                  <div 
+                    key={ann.id}
+                    className="p-6 rounded-3xl bg-[#120726]/90 border border-purple-900/60 shadow-[0_0_30px_rgba(9,4,16,0.9)] hover:border-purple-600/70 transition-all"
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${ann.tagColor}`}>
+                        {ann.tag}
+                      </span>
+                      <span className="text-xs text-purple-400/80 font-semibold">{ann.date}</span>
+                    </div>
+
+                    <h3 className="text-lg font-bold text-white mb-2">{ann.title}</h3>
+                    <p className="text-xs text-purple-200/80 font-light leading-relaxed">{ann.desc}</p>
+                  </div>
+                ))}
+              </div>
+            )}
           </motion.div>
         )}
 

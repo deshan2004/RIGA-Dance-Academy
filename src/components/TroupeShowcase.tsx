@@ -22,6 +22,46 @@ const troupeStyles = [
     tags: ["Traditional", "Fire Lighting", "Percussion", "Cultural Spectacle"],
     color: "from-amber-600 via-fuchsia-600 to-purple-900",
   },
+  {
+    id: "traditional",
+    title: "Traditional & Kandyan Fusion",
+    badge: "Heritage & Beats",
+    description: "Authentic Sri Lankan cultural heritage infused with electronic beats and high-energy percussion.",
+    tags: ["Kandyan", "Low Country", "Drum & Beats", "Cultural Fusion"],
+    color: "from-purple-600 via-fuchsia-600 to-purple-800",
+  },
+  {
+    id: "latin",
+    title: "Latin & Commercial Fusion",
+    badge: "Salsa & Passion",
+    description: "Sizzling Latin rhythms, Salsa, Bachata, and explosive high-tempo Latin commercial fusion stage acts.",
+    tags: ["Latin", "Salsa", "Bachata", "Rumba", "Commercial Fusion"],
+    color: "from-fuchsia-600 via-pink-600 to-purple-900",
+  },
+  {
+    id: "freestyle",
+    title: "Freestyle & Open Expression",
+    badge: "Dynamic Energy",
+    description: "Unbound creative choreography mixing popping, tutting, waacking, and high-impact freestyle stage battles.",
+    tags: ["Freestyle", "Popping", "Open Style", "Expressive"],
+    color: "from-violet-600 via-purple-600 to-indigo-900",
+  },
+  {
+    id: "bollywood",
+    title: "Bollywood & Cinematic Spectacles",
+    badge: "Grand Stage Acts",
+    description: "Extravagant storytelling, high-energy formations, and vibrant cinematic production acts.",
+    tags: ["Bollywood", "Tollywood", "Cinematic", "Celebration"],
+    color: "from-amber-600 via-purple-600 to-purple-800",
+  },
+  {
+    id: "hiphop",
+    title: "Urban & Street Hip-Hop",
+    badge: "High-Voltage Power",
+    description: "Hard-hitting popping, locking, breaking, and modern commercial urban hip-hop choreographies.",
+    tags: ["Hip Hop", "Breakdance", "Popping", "Street Jam"],
+    color: "from-purple-700 via-violet-700 to-purple-950",
+  },
 ];
 
 export default function TroupeShowcase() {

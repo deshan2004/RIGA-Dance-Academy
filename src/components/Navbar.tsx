@@ -14,7 +14,8 @@ import {
   Clapperboard, 
   Music, 
   ArrowRight,
-  ChevronRight
+  ChevronRight,
+  Home
 } from "lucide-react";
 
 const navItems = [
@@ -112,7 +113,7 @@ const Navbar = () => {
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
           showDesktopHeader
             ? "md:translate-y-0 md:opacity-100"
-            : "md:-translate-y-full md:opacity-0 pointer-events-none md:pointer-events-none"
+            : "md:-translate-y-full md:opacity-0 md:pointer-events-none"
         } ${
           isScrolled
             ? "shadow-[0_10px_35px_-5px_rgba(147,51,234,0.35)]"
@@ -289,7 +290,15 @@ const Navbar = () => {
 
               {/* Drawer Navigation Links */}
               <div className="relative z-10 px-6 py-6 flex-1 flex flex-col justify-center gap-3">
-                {navItems.map((item, index) => {
+                {[
+                  {
+                    label: "HOME",
+                    href: "/",
+                    desc: "Back to Main Page",
+                    icon: Home,
+                  },
+                  ...navItems,
+                ].map((item, index) => {
                   const Icon = item.icon;
                   const isActive = pathname === item.href;
                   return (
