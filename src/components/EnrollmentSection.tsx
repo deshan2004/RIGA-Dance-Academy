@@ -26,50 +26,50 @@ const DANCE_STYLES = [
   {
     id: "Kandyan Traditional",
     name: "Kandyan Traditional",
-    badge: "Heritage Drums",
+    badge: "Kandyan",
     badgeColor: "bg-gradient-to-r from-amber-500 to-purple-600 border-amber-400/40 text-amber-200",
-    desc: "Classical up-country Ves rituals, sacred Geta Beraya drumming & royal pageantry.",
-    tags: ["Geta Bera", "Ves Dance", "Heritage"],
+    desc: "Traditional Sri Lankan up-country dance, posture, and rhythmic footwork for beginners to advanced.",
+    tags: ["Beginner Friendly", "Traditional", "Cultural"],
   },
   {
     id: "Pahatharata Low-Country",
     name: "Pahatharata Low-Country",
-    badge: "Ritual Fire",
+    badge: "Low-Country",
     badgeColor: "bg-gradient-to-r from-orange-500 to-red-600 border-orange-400/40 text-orange-200",
-    desc: "Vibrant Southern ritualistic traditions, ceremonial flame torches & mask beats.",
-    tags: ["Yakun Natuma", "Pandam Fire", "Mask Beats"],
+    desc: "Energetic Southern Sri Lankan dance styles, traditional mask rhythms, and expressive stage movement.",
+    tags: ["Traditional", "Mask Dance", "Rhythm"],
   },
   {
     id: "Sabaragamuwa Dance",
     name: "Sabaragamuwa Dance",
-    badge: "Mystic Rhythm",
+    badge: "Sabaragamuwa",
     badgeColor: "bg-gradient-to-r from-purple-500 to-fuchsia-600 border-purple-400/40 text-purple-200",
-    desc: "Sacred Davula rhythms & ritualistic movements dedicated to the deity of Sri Pada.",
-    tags: ["Davula Drum", "Saman Devala", "Ritual"],
+    desc: "Graceful traditional movements and classic Davula drum rhythms from the Sabaragamuwa heritage.",
+    tags: ["Traditional", "Drum Beats", "Heritage"],
   },
   {
     id: "Urban Hip-Hop",
     name: "Urban Hip-Hop",
-    badge: "Street Grooves",
+    badge: "Hip-Hop",
     badgeColor: "bg-gradient-to-r from-cyan-500 to-blue-600 border-cyan-400/40 text-cyan-200",
-    desc: "Hard-hitting popping, locking, breaking, isolation grooves & high-energy stage choreo.",
-    tags: ["Popping", "Freestyle", "Stage Choreo"],
+    desc: "High-energy modern street dance, body control, and fun group choreography to popular beats.",
+    tags: ["Street Dance", "High Energy", "Modern"],
   },
   {
     id: "Contemporary Flow",
     name: "Contemporary Flow",
-    badge: "Fluid Expression",
+    badge: "Contemporary",
     badgeColor: "bg-gradient-to-r from-fuchsia-500 to-pink-600 border-pink-400/40 text-pink-200",
-    desc: "Fluid lyrical movement, floorwork, emotional storytelling & stage presence.",
-    tags: ["Lyrical", "Stage Flow", "Flexibility"],
+    desc: "Smooth, expressive modern dance focused on flexibility, balance, and storytelling on stage.",
+    tags: ["Expressive", "Flexibility", "Stage Dance"],
   },
   {
     id: "Latin & Ballroom",
     name: "Latin & Ballroom",
-    badge: "Salsa & Passion",
+    badge: "Latin & Salsa",
     badgeColor: "bg-gradient-to-r from-rose-500 to-red-600 border-rose-400/40 text-rose-200",
-    desc: "Sizzling Latin rhythms, partner coordination, Salsa, Bachata & Ballroom routines.",
-    tags: ["Salsa", "Bachata", "Partner Moves"],
+    desc: "Upbeat Salsa, Bachata, and partner dance routines — great for confidence, fitness, and events.",
+    tags: ["Salsa", "Partner Dance", "Upbeat"],
   },
 ];
 
@@ -1245,7 +1245,7 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                         {DANCE_STYLES.map((style) => {
                           const isSelected = formData.preferred_style === style.id;
                           return (
@@ -1264,12 +1264,12 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
                               )}
 
                               {/* Card Top: Choreography-Style Badge & Selection Status */}
-                              <div className="flex items-center justify-between mb-3 pl-1">
-                                <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider border shadow-sm ${style.badgeColor}`}>
+                              <div className="flex items-center justify-between gap-2 mb-3 pl-1">
+                                <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider border shadow-sm whitespace-nowrap shrink-0 ${style.badgeColor}`}>
                                   {style.badge}
                                 </span>
                                 {isSelected ? (
-                                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-[10px] font-black shadow-[0_0_12px_rgba(232,121,249,0.9)] animate-pulse">
+                                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-[10px] font-black shadow-[0_0_12px_rgba(232,121,249,0.9)] whitespace-nowrap shrink-0">
                                     <Check className="w-3 h-3 stroke-[3]" />
                                     <span>SELECTED</span>
                                   </div>
@@ -1286,10 +1286,10 @@ export default function EnrollmentSection({ initialMode = "signup" }: { initialM
                                   <DanceStyleIcon styleId={style.id} className="w-8 h-8" />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <h4 className="text-sm font-extrabold text-white group-hover:text-fuchsia-200 transition-colors leading-tight mb-1 truncate">
+                                  <h4 className="text-sm font-extrabold text-white group-hover:text-fuchsia-200 transition-colors leading-snug mb-1">
                                     {style.name}
                                   </h4>
-                                  <p className="text-[11px] text-purple-200/70 font-light leading-snug line-clamp-2">
+                                  <p className="text-[11px] text-purple-200/75 font-light leading-relaxed">
                                     {style.desc}
                                   </p>
                                 </div>
