@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Camera, X, ZoomIn, ArrowLeft } from "lucide-react";
+import { Camera, ZoomIn, ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import GalleryLightbox from "@/components/GalleryLightbox";
 
 interface GalleryPhoto {
   _id?: string;
@@ -67,7 +68,7 @@ export default function GalleryPage() {
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   useEffect(() => {
     async function loadGallery() {
@@ -196,7 +197,7 @@ export default function GalleryPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.4, delay: idx * 0.05 }}
-                  onClick={() => setSelectedPhoto(item)}
+                  onClick={() => setSelectedIndex(idx)}
                   className="group relative rounded-3xl overflow-hidden cursor-pointer border border-purple-900/40 hover:border-purple-500/80 hover:shadow-[0_0_35px_rgba(168,85,247,0.45)] transition-all duration-500 bg-[#140924] h-[320px] flex flex-col justify-end"
                 >
                   {/* Photo Image */}
@@ -242,58 +243,13 @@ export default function GalleryPage() {
           </motion.div>
         )}
 
-        {/* Lightbox Preview Modal */}
-        <AnimatePresence>
-          {selectedPhoto && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedPhoto(null)}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-8 backdrop-blur-md"
-            >
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.9, opacity: 0 }}
-                onClick={(e) => e.stopPropagation()}
-                className="relative bg-[#140924] border border-purple-500/50 rounded-3xl max-w-4xl w-full overflow-hidden shadow-[0_0_60px_rgba(168,85,247,0.5)] flex flex-col"
-              >
-                {/* Close Button */}
-                <button
-                  onClick={() => setSelectedPhoto(null)}
-                  className="absolute top-4 right-4 z-20 p-2.5 bg-black/70 hover:bg-red-900/80 text-white rounded-full transition-colors border border-purple-500/40"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-
-                {/* High Res Image */}
-                <div className="relative w-full h-[60vh] bg-black flex items-center justify-center overflow-hidden">
-                  <Image
-                    src={selectedPhoto.image}
-                    alt={selectedPhoto.title}
-                    fill
-                    className="object-contain"
-                    unoptimized
-                  />
-                </div>
-
-                {/* Details Bar */}
-                <div className="p-6 bg-[#090410] border-t border-purple-900/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                  <div>
-                    <span className="px-3 py-1 bg-purple-950 text-fuchsia-300 border border-purple-700/60 rounded-full text-xs font-bold uppercase tracking-wider inline-block mb-2">
-                      {selectedPhoto.category}
-                    </span>
-                    <h2 className="text-2xl font-black text-white">{selectedPhoto.title}</h2>
-                    {selectedPhoto.description && (
-                      <p className="text-sm text-purple-200/80 mt-1 font-light">{selectedPhoto.description}</p>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Interactive Lightbox Preview Modal */}
+        <GalleryLightbox
+          photos={filteredPhotos}
+          selectedIndex={selectedIndex}
+          onClose={() => setSelectedIndex(null)}
+          onSelectIndex={setSelectedIndex}
+        />
 
       </div>
     </div>

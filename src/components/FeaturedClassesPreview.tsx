@@ -192,10 +192,10 @@ export default function FeaturedClassesPreview() {
               return (
                 <Link key={cls._id || index} href="/academy" className="block h-full">
                   <motion.div
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, y: 24, scale: 0.97, filter: "blur(6px)" }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
                     viewport={{ once: true, amount: 0.12 }}
-                    transition={{ duration: 0.55, delay: Math.min(index * 0.06, 0.24), ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.65, delay: Math.min(index * 0.06, 0.24), ease: [0.16, 1, 0.3, 1] }}
                     className="group relative rounded-3xl overflow-hidden cursor-pointer border border-purple-500/35 hover:border-purple-400 hover:shadow-[0_0_45px_rgba(168,85,247,0.5)] transition-all duration-500 h-full flex flex-col justify-end min-h-[420px] bg-[#120726] transform hover:-translate-y-1.5"
                   >
                     {/* Background Image */}

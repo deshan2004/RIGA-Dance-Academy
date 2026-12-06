@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Camera, ZoomIn, X } from "lucide-react";
+import { ArrowRight, Camera, ZoomIn } from "lucide-react";
 import Image from "next/image";
+import GalleryLightbox from "@/components/GalleryLightbox";
 
 interface GalleryPhoto {
   _id?: string;
@@ -49,7 +50,7 @@ const defaultPhotos: GalleryPhoto[] = [
 export default function GalleryPreview() {
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   useEffect(() => {
     async function loadGallery() {
@@ -138,11 +139,11 @@ export default function GalleryPreview() {
             {photos.slice(0, 8).map((item, idx) => (
               <motion.div
                 key={item._id || item.id || idx}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 24, scale: 0.97, filter: "blur(6px)" }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
                 viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.55, delay: Math.min(idx * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => setSelectedPhoto(item)}
+                transition={{ duration: 0.65, delay: Math.min(idx * 0.05, 0.25), ease: [0.16, 1, 0.3, 1] }}
+                onClick={() => setSelectedIndex(idx)}
                 className="group relative rounded-3xl overflow-hidden cursor-pointer border border-purple-500/35 hover:border-purple-400 hover:shadow-[0_0_40px_rgba(168,85,247,0.55)] transition-all duration-500 bg-[#120726] h-[300px] flex flex-col justify-end transform hover:-translate-y-1.5"
               >
                 <Image
@@ -188,55 +189,13 @@ export default function GalleryPreview() {
           </div>
         )}
 
-        {/* Lightbox Modal */}
-        <AnimatePresence>
-          {selectedPhoto && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedPhoto(null)}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-8 backdrop-blur-md"
-            >
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.9, opacity: 0 }}
-                onClick={(e) => e.stopPropagation()}
-                className="relative bg-[#140924] border border-purple-500/50 rounded-3xl max-w-4xl w-full overflow-hidden shadow-[0_0_60px_rgba(168,85,247,0.5)] flex flex-col"
-              >
-                <button
-                  onClick={() => setSelectedPhoto(null)}
-                  className="absolute top-4 right-4 z-20 p-2.5 bg-black/70 hover:bg-red-900/80 text-white rounded-full transition-colors border border-purple-500/40"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-
-                <div className="relative w-full h-[60vh] bg-black flex items-center justify-center overflow-hidden">
-                  <Image
-                    src={selectedPhoto.image}
-                    alt={selectedPhoto.title}
-                    fill
-                    className="object-contain"
-                    unoptimized
-                  />
-                </div>
-
-                <div className="p-6 bg-[#090410] border-t border-purple-900/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                  <div>
-                    <span className="px-3 py-1 bg-purple-950 text-fuchsia-300 border border-purple-700/60 rounded-full text-xs font-bold uppercase tracking-wider inline-block mb-2">
-                      {selectedPhoto.category}
-                    </span>
-                    <h2 className="text-2xl font-black text-white">{selectedPhoto.title}</h2>
-                    {selectedPhoto.description && (
-                      <p className="text-sm text-purple-200/80 mt-1 font-light">{selectedPhoto.description}</p>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Interactive Lightbox Modal */}
+        <GalleryLightbox
+          photos={photos.slice(0, 8)}
+          selectedIndex={selectedIndex}
+          onClose={() => setSelectedIndex(null)}
+          onSelectIndex={setSelectedIndex}
+        />
 
       </div>
     </section>

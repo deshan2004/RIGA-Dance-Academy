@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, GraduationCap, Calendar } from "lucide-react";
@@ -15,8 +15,16 @@ const navItems = [
 ];
 
 const Hero = () => {
+  const heroRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const logoY = useTransform(scrollYProgress, [0, 1], [0, 70]);
+  const logoOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
+
   return (
-    <section id="home" className="relative sm:min-h-[92vh] flex flex-col justify-center items-center overflow-hidden bg-[#04000b] text-white pt-24 pb-8 sm:pt-32 sm:pb-32">
+    <section ref={heroRef} id="home" className="relative sm:min-h-[92vh] flex flex-col justify-center items-center overflow-hidden bg-[#04000b] text-white pt-24 pb-8 sm:pt-32 sm:pb-32">
       
       {/* Background Ambient Lights & Swirling Purple Smoke */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -38,7 +46,8 @@ const Hero = () => {
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.0, ease: "easeOut" }}
+          transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+          style={{ y: logoY, opacity: logoOpacity }}
           className="w-full relative mb-7 sm:mb-16 flex justify-center items-center select-none"
         >
           {/* Soft ambient purple radial glow seamlessly behind logo */}

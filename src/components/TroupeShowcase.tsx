@@ -188,10 +188,10 @@ export default function TroupeShowcase() {
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 22, scale: 0.98, filter: "blur(6px)" }}
+            whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
             className="text-3xl sm:text-5xl font-black uppercase text-white tracking-tight mb-4"
           >
             RIGA <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-fuchsia-400 to-purple-500 drop-shadow-[0_0_25px_rgba(192,132,252,0.4)]">Dance Troupe</span> Genres
@@ -280,10 +280,10 @@ export default function TroupeShowcase() {
           {statsData.map((stat, index) => (
             <motion.div
               key={stat.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 24, scale: 0.96, filter: "blur(5px)" }}
+              whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.55, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.65, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
               className="bg-gradient-to-b from-[#130728]/90 to-[#0c0419]/90 border border-purple-500/35 p-6 rounded-2xl text-center shadow-[0_0_25px_rgba(168,85,247,0.2)] hover:border-purple-400 hover:shadow-[0_0_40px_rgba(168,85,247,0.4)] transition-all duration-300 backdrop-blur-md group"
             >
               <div className="w-8 h-8 rounded-full bg-purple-950 border border-purple-500/40 mx-auto mb-3 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
