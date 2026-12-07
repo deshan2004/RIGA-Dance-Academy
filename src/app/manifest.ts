@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "RIGA Dance Academy",
+    name: "RIGA Dance Troupe and Academy",
     short_name: "RIGA",
-    description: "Sri Lanka's premier dance academy for Kandyan, Hip-Hop, Classical, and Contemporary dance styles.",
+    description: "RIGA Dance Troupe and Academy in Battaramulla, Sri Lanka — elite live stage performances, custom choreography, and dance education.",
     start_url: "/",
     display: "standalone",
     background_color: "#090410",
