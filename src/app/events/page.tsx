@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Calendar, MapPin, Clock, Star, ArrowLeft, Heart, Sparkles, CheckCircle2, MessageCircle, Video, PartyPopper, Flame, Zap, Crown, Users, Radio, X, Check, User, Phone, Copy } from "lucide-react";
+import { Calendar, MapPin, Clock, Star, ArrowLeft, Heart, Sparkles, CheckCircle2, MessageCircle, Video, PartyPopper, Flame, Zap, Crown, Users, Radio, X, Check, User, Phone } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import CustomDatePicker from "@/components/CustomDatePicker";
@@ -128,8 +128,6 @@ export default function EventsPage() {
   const [bookingLocation, setBookingLocation] = useState("");
   const [bookingNotes, setBookingNotes] = useState("");
   const [bookingError, setBookingError] = useState("");
-  const [showMessagePreview, setShowMessagePreview] = useState(false);
-  const [copiedPreview, setCopiedPreview] = useState(false);
 
   const activeConfig = CATEGORY_CONFIGS[bookingCategory];
 
@@ -200,12 +198,6 @@ _New Performance / Choreography Inquiry_
 • *Event Date:* ${bookingDate || "Flexible / To be confirmed"}${bookingLocation.trim() ? `\n• *Location / Venue:* ${bookingLocation.trim()}` : ""}${bookingNotes.trim() ? `\n\n📝 *Special Notes / Song Selection*\n${bookingNotes.trim()}` : ""}
 
 Please share troupe availability, package options, and a customized quotation. Thank you! 🙏`;
-  };
-
-  const handleCopyPreview = () => {
-    navigator.clipboard.writeText(buildWhatsAppMessage());
-    setCopiedPreview(true);
-    setTimeout(() => setCopiedPreview(false), 2000);
   };
 
   const handleSendBookingToWhatsApp = () => {
@@ -730,33 +722,6 @@ Please share troupe availability, package options, and a customized quotation. T
                     onChange={(e) => setBookingNotes(e.target.value)}
                     className="w-full bg-[#140728] border border-purple-900/80 focus:border-purple-500 rounded-xl px-4 py-2.5 text-white text-xs placeholder:text-purple-400/40 focus:outline-none resize-none"
                   />
-                </div>
-
-                {/* Live Interactive WhatsApp Message Preview */}
-                <div className="rounded-2xl bg-[#090314] border border-purple-800/60 overflow-hidden">
-                  <div className="px-4 py-2.5 flex items-center justify-between bg-[#110622]">
-                    <button
-                      type="button"
-                      onClick={() => setShowMessagePreview((prev) => !prev)}
-                      className="text-[11px] font-extrabold uppercase tracking-wider text-purple-200 hover:text-white flex items-center gap-2 cursor-pointer"
-                    >
-                      <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>{showMessagePreview ? "Hide WhatsApp Message Preview" : "Preview WhatsApp Message"}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleCopyPreview}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-950 border border-purple-700/50 text-[10px] font-bold text-purple-200 hover:text-white cursor-pointer"
-                    >
-                      {copiedPreview ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                      <span>{copiedPreview ? "Copied!" : "Copy Text"}</span>
-                    </button>
-                  </div>
-                  {showMessagePreview && (
-                    <pre className="p-4 text-[11px] text-purple-100/90 font-sans whitespace-pre-wrap leading-relaxed border-t border-purple-900/50 max-h-48 overflow-y-auto">
-                      {buildWhatsAppMessage()}
-                    </pre>
-                  )}
                 </div>
 
                 {bookingError && (
