@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Trophy, ArrowRight, CheckCircle2, Flame, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -138,51 +138,33 @@ function StyleDetailCard({ style, className = "" }: { style: TroupeStyle; classN
 
 function AnimatedStatValue({
   value,
-  demoSteps = ["100+", "125+", "150+"],
-  intervalMs = 2400,
-  delayMs = 0,
+  fallbackValue = "100+",
+  delay = 0,
 }: {
   value: string;
-  demoSteps?: string[];
-  intervalMs?: number;
-  delayMs?: number;
+  fallbackValue?: string;
+  delay?: number;
 }) {
   const trimmed = value.trim();
   const isUnset = trimmed === "" || trimmed === "0";
-  const [stepIndex, setStepIndex] = useState(0);
-
-  useEffect(() => {
-    if (!isUnset) return;
-    let intervalId: ReturnType<typeof setInterval> | null = null;
-    const timeoutId = setTimeout(() => {
-      setStepIndex((prev) => (prev + 1) % demoSteps.length);
-      intervalId = setInterval(() => {
-        setStepIndex((prev) => (prev + 1) % demoSteps.length);
-      }, intervalMs);
-    }, delayMs);
-
-    return () => {
-      clearTimeout(timeoutId);
-      if (intervalId) clearInterval(intervalId);
-    };
-  }, [isUnset, demoSteps.length, intervalMs, delayMs]);
-
-  const activeText = isUnset ? demoSteps[stepIndex] : trimmed;
+  const displayText = isUnset ? fallbackValue : trimmed;
 
   return (
-    <span className="relative inline-flex items-center justify-center overflow-hidden min-h-[1.15em]">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={activeText}
-          initial={{ y: -28, opacity: 0, filter: "blur(6px)" }}
-          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: 28, opacity: 0, filter: "blur(6px)" }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-block"
-        >
-          {activeText}
-        </motion.span>
-      </AnimatePresence>
+    <span className="inline-block [perspective:800px]">
+      <motion.span
+        key={displayText}
+        initial={{ opacity: 0, rotateX: -85, y: -12, scale: 0.9 }}
+        whileInView={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{
+          duration: 0.75,
+          delay,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+        className="inline-block [transform-style:preserve-3d] origin-center"
+      >
+        {displayText}
+      </motion.span>
     </span>
   );
 }
@@ -343,15 +325,8 @@ export default function TroupeShowcase() {
               <h4 className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-200 to-purple-400 mb-2 tracking-tight drop-shadow-[0_0_15px_rgba(192,132,252,0.4)] tabular-nums">
                 <AnimatedStatValue
                   value={stat.value}
-                  demoSteps={
-                    [
-                      ["120+", "140+", "165+"],
-                      ["25+", "30+", "35+"],
-                      ["150+", "175+", "200+"],
-                      ["15+", "18+", "22+"],
-                    ][index] ?? ["50+", "75+", "100+"]
-                  }
-                  delayMs={index * 450}
+                  fallbackValue={["120+", "25+", "150+", "15+"][index] ?? "100+"}
+                  delay={index * 0.1}
                 />
               </h4>
               <p className="text-[11px] uppercase font-extrabold tracking-widest text-purple-300/80">
