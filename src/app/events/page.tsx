@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Calendar, MapPin, Clock, Star, ArrowLeft, Heart, Sparkles, CheckCircle2, MessageCircle, Video, PartyPopper, Flame, Zap, Crown, Users, Radio, X, Check, User, Phone } from "lucide-react";
+import { Calendar, MapPin, Clock, Star, ArrowLeft, Heart, Sparkles, CheckCircle2, MessageCircle, Video, PartyPopper, Flame, Zap, Crown, Radio, X, Check, User, Phone } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import CustomDatePicker from "@/components/CustomDatePicker";
@@ -214,12 +214,12 @@ Please share troupe availability, package options, and a customized quotation. T
 
   return (
     <main className="min-h-screen bg-[#07020e] text-white">
-      
+
       {/* Hero Section */}
       <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-10 filter blur-sm"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-[#07020e]/60 via-[#07020e] to-[#07020e]"></div>
-        
+
         {/* Ambient Glows */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-purple-900/30 rounded-full blur-[140px] pointer-events-none" />
 
@@ -245,8 +245,8 @@ Please share troupe availability, package options, and a customized quotation. T
             <Sparkles className="w-4 h-4 text-fuchsia-400" />
             <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-metallic-purple">Official RIGA Choreography Packages</span>
           </motion.div>
-          
-          <motion.h1 
+
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
@@ -254,8 +254,8 @@ Please share troupe availability, package options, and a customized quotation. T
           >
             Troupe &amp; Performance <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-fuchsia-400 to-purple-500 drop-shadow-[0_0_25px_rgba(192,132,252,0.4)]">Choreography Packages</span>
           </motion.h1>
-          
-          <motion.p 
+
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
@@ -272,9 +272,9 @@ Please share troupe availability, package options, and a customized quotation. T
           >
             {/* Main Troupe Artwork with Radial Edge Vignette to match #07020e */}
             <div className="relative w-full max-w-5xl overflow-hidden [mask-image:radial-gradient(ellipse_85%_85%_at_50%_50%,black_65%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_85%_85%_at_50%_50%,black_65%,transparent_100%)]">
-              <Image 
-                src="/riga.jpeg" 
-                alt="RIGA Dance Troupe" 
+              <Image
+                src="/riga.jpeg"
+                alt="RIGA Dance Troupe"
                 width={1200}
                 height={700}
                 className="w-full h-auto object-contain block mx-auto opacity-100 filter contrast-105 brightness-105 drop-shadow-[0_0_50px_rgba(168,85,247,0.6)]"
@@ -414,9 +414,9 @@ Please share troupe availability, package options, and a customized quotation. T
               >
                 <div className="h-48 bg-black relative overflow-hidden">
                   {ev.imageUrl ? (
-                    <Image 
-                      src={ev.imageUrl} 
-                      alt={ev.title} 
+                    <Image
+                      src={ev.imageUrl}
+                      alt={ev.title}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       unoptimized
@@ -430,11 +430,11 @@ Please share troupe availability, package options, and a customized quotation. T
                     {new Date(ev.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
                   </div>
                 </div>
-                
+
                 <div className="p-6 flex-1 flex flex-col">
                   <h3 className="text-xl font-bold text-white mb-3 line-clamp-2">{ev.title}</h3>
                   <p className="text-purple-200/70 mb-6 text-sm line-clamp-3 flex-1">{ev.description}</p>
-                  
+
                   <div className="space-y-2 mt-auto pt-6 border-t border-purple-500/20">
                     <div className="flex items-center text-purple-200/90 text-sm">
                       <Clock className="w-4 h-4 mr-2 text-purple-400" />
@@ -491,7 +491,7 @@ Please share troupe availability, package options, and a customized quotation. T
 
               {/* Form Options */}
               <div className="space-y-6">
-                
+
                 {/* 1. Event Category */}
                 <div>
                   <label className="block text-xs font-extrabold uppercase tracking-wider text-purple-300 mb-2.5">
@@ -511,11 +511,10 @@ Please share troupe availability, package options, and a customized quotation. T
                           key={cat.id}
                           type="button"
                           onClick={() => handleCategoryChange(cat.id as EventCategoryKey)}
-                          className={`p-3.5 rounded-2xl border text-xs font-bold uppercase tracking-wider flex flex-col items-center justify-center gap-2 transition-all cursor-pointer ${
-                            isSelected
-                              ? "bg-gradient-to-r from-purple-600 via-fuchsia-600 to-purple-600 border-fuchsia-300 text-white shadow-[0_0_25px_rgba(232,121,249,0.6)] ring-2 ring-fuchsia-400/50 scale-[1.02]"
-                              : "bg-[#140728]/80 border-purple-900/60 text-purple-300/80 hover:border-purple-600 hover:text-white"
-                          }`}
+                          className={`p-3.5 rounded-2xl border text-xs font-bold uppercase tracking-wider flex flex-col items-center justify-center gap-2 transition-all cursor-pointer ${isSelected
+                            ? "bg-gradient-to-r from-purple-600 via-fuchsia-600 to-purple-600 border-fuchsia-300 text-white shadow-[0_0_25px_rgba(232,121,249,0.6)] ring-2 ring-fuchsia-400/50 scale-[1.02]"
+                            : "bg-[#140728]/80 border-purple-900/60 text-purple-300/80 hover:border-purple-600 hover:text-white"
+                            }`}
                         >
                           <Icon className={`w-5 h-5 shrink-0 ${isSelected ? "text-white" : "text-purple-400"}`} />
                           <span className="text-center">{cat.label}</span>
@@ -538,11 +537,10 @@ Please share troupe availability, package options, and a customized quotation. T
                           key={dancers}
                           type="button"
                           onClick={() => setBookingDancers(dancers)}
-                          className={`py-3 px-3 rounded-xl border text-xs font-bold uppercase tracking-wider text-center transition-all cursor-pointer ${
-                            isSelected
-                              ? "bg-gradient-to-r from-purple-600 to-fuchsia-600 border-purple-300 text-white font-black shadow-[0_0_20px_rgba(168,85,247,0.6)] ring-1 ring-purple-300/60 scale-[1.02]"
-                              : "bg-[#140728]/80 border-purple-900/60 text-purple-300 hover:border-purple-600 hover:text-white"
-                          }`}
+                          className={`py-3 px-3 rounded-xl border text-xs font-bold uppercase tracking-wider text-center transition-all cursor-pointer ${isSelected
+                            ? "bg-gradient-to-r from-purple-600 to-fuchsia-600 border-purple-300 text-white font-black shadow-[0_0_20px_rgba(168,85,247,0.6)] ring-1 ring-purple-300/60 scale-[1.02]"
+                            : "bg-[#140728]/80 border-purple-900/60 text-purple-300 hover:border-purple-600 hover:text-white"
+                            }`}
                         >
                           {dancers}
                         </button>
@@ -569,11 +567,10 @@ Please share troupe availability, package options, and a customized quotation. T
                           key={acts}
                           type="button"
                           onClick={() => setBookingActs(acts)}
-                          className={`py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider text-left sm:text-center transition-all cursor-pointer flex items-center justify-between sm:justify-center gap-2 ${
-                            isSelected
-                              ? "bg-gradient-to-r from-fuchsia-600 via-purple-600 to-fuchsia-700 border-fuchsia-300 text-white font-black shadow-[0_0_22px_rgba(232,121,249,0.6)] ring-2 ring-fuchsia-400/50 scale-[1.01]"
-                              : "bg-[#140728]/80 border-purple-900/60 text-purple-300 hover:border-purple-600 hover:text-white"
-                          }`}
+                          className={`py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider text-left sm:text-center transition-all cursor-pointer flex items-center justify-between sm:justify-center gap-2 ${isSelected
+                            ? "bg-gradient-to-r from-fuchsia-600 via-purple-600 to-fuchsia-700 border-fuchsia-300 text-white font-black shadow-[0_0_22px_rgba(232,121,249,0.6)] ring-2 ring-fuchsia-400/50 scale-[1.01]"
+                            : "bg-[#140728]/80 border-purple-900/60 text-purple-300 hover:border-purple-600 hover:text-white"
+                            }`}
                         >
                           <span>{acts}</span>
                           {isSelected && <Sparkles className="w-4 h-4 text-fuchsia-200 shrink-0" />}
@@ -599,11 +596,10 @@ Please share troupe availability, package options, and a customized quotation. T
                           key={style}
                           type="button"
                           onClick={() => toggleStyle(style)}
-                          className={`px-4 py-2.5 rounded-full border text-xs font-semibold tracking-wider uppercase transition-all flex items-center gap-2 cursor-pointer ${
-                            isSelected
-                              ? "bg-gradient-to-r from-purple-600 to-fuchsia-600 border-fuchsia-300 text-white font-black shadow-[0_0_15px_rgba(192,132,252,0.5)] ring-1 ring-fuchsia-400/50 scale-[1.02]"
-                              : "bg-[#140728] border-purple-900/70 text-purple-300/70 hover:border-purple-600 hover:text-white"
-                          }`}
+                          className={`px-4 py-2.5 rounded-full border text-xs font-semibold tracking-wider uppercase transition-all flex items-center gap-2 cursor-pointer ${isSelected
+                            ? "bg-gradient-to-r from-purple-600 to-fuchsia-600 border-fuchsia-300 text-white font-black shadow-[0_0_15px_rgba(192,132,252,0.5)] ring-1 ring-fuchsia-400/50 scale-[1.02]"
+                            : "bg-[#140728] border-purple-900/70 text-purple-300/70 hover:border-purple-600 hover:text-white"
+                            }`}
                         >
                           {isSelected ? (
                             <Check className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
