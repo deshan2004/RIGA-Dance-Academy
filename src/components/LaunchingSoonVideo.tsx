@@ -42,8 +42,8 @@ export default function LaunchingSoonVideo({
   };
 
   return (
-    <div className="w-full rounded-2xl overflow-hidden border border-purple-500/40 bg-[#07020e] shadow-[0_0_40px_rgba(168,85,247,0.28)] relative group mb-8">
-      <div className="relative w-full bg-black flex items-center justify-center">
+    <div className="w-fit max-w-full mx-auto rounded-3xl overflow-hidden border border-purple-500/45 bg-[#07020e] shadow-[0_0_45px_rgba(168,85,247,0.32)] relative group mb-8">
+      <div className="relative flex items-center justify-center bg-[#07020e]">
         <video
           ref={videoRef}
           src="/videos/riga-preview.mp4"
@@ -54,7 +54,7 @@ export default function LaunchingSoonVideo({
           playsInline
           preload="metadata"
           onClick={togglePlay}
-          className="w-full h-auto max-h-[75vh] object-contain cursor-pointer block"
+          className="w-auto max-w-full h-auto max-h-[72vh] cursor-pointer block"
         />
 
         {/* Subtle Top/Bottom Gradient */}
