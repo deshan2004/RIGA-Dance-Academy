@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Calendar, MapPin, Clock, Star, ArrowLeft, Heart, Sparkles, CheckCircle2, MessageCircle, Video, PartyPopper, Flame, Zap, Crown, Users, Radio, X, Check } from "lucide-react";
+import { Calendar, MapPin, Clock, Star, ArrowLeft, Heart, Sparkles, CheckCircle2, MessageCircle, Video, PartyPopper, Flame, Zap, Crown, Users, Radio, X, Check, User, Phone, Copy } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import CustomDatePicker from "@/components/CustomDatePicker";
@@ -121,9 +121,15 @@ export default function EventsPage() {
     CATEGORY_CONFIGS.weddings.recommendedStyles[0],
     CATEGORY_CONFIGS.weddings.recommendedStyles[1],
   ]);
+  const [clientName, setClientName] = useState("");
+  const [clientPhone, setClientPhone] = useState("");
+  const [clientAltPhone, setClientAltPhone] = useState("");
   const [bookingDate, setBookingDate] = useState("");
   const [bookingLocation, setBookingLocation] = useState("");
   const [bookingNotes, setBookingNotes] = useState("");
+  const [bookingError, setBookingError] = useState("");
+  const [showMessagePreview, setShowMessagePreview] = useState(false);
+  const [copiedPreview, setCopiedPreview] = useState(false);
 
   const activeConfig = CATEGORY_CONFIGS[bookingCategory];
 
@@ -173,22 +179,42 @@ export default function EventsPage() {
     }
   };
 
-  const handleSendBookingToWhatsApp = () => {
+  const buildWhatsAppMessage = () => {
     const categoryTitle = activeConfig.title;
     const stylesText = selectedStyles.length > 0 ? selectedStyles.join(", ") : "All Genres";
 
-    const message = `Hello RIGA Dance Academy! 🌟
+    return `✨ *RIGA DANCE TROUPE & ACADEMY* ✨
+_New Performance / Choreography Inquiry_
 
-I would like to book / inquire about a Choreography Troupe:
+👤 *Client Details*
+• *Name:* ${clientName.trim() || "Not provided"}
+• *Phone / WhatsApp:* ${clientPhone.trim() || "Not provided"}${clientAltPhone.trim() ? `\n• *Alternative Phone:* ${clientAltPhone.trim()}` : ""}
 
-📋 *Booking Details:*
-• *Event Category:* ${categoryTitle}
+🎭 *Selected Package*
+• *Event Type:* ${categoryTitle}
 • *Troupe Size:* ${bookingDancers}
-• *Routine / Program:* ${bookingActs}
-• *Selected Styles:* ${stylesText}${bookingDate ? `\n• *Event Date:* ${bookingDate}` : ""}${bookingLocation ? `\n• *Location / Venue:* ${bookingLocation}` : ""}${bookingNotes ? `\n• *Special Requests:* ${bookingNotes}` : ""}
+• *Show / Routine:* ${bookingActs}
+• *Dance Styles:* ${stylesText}
 
-Please share a customized quotation, troupe availability, and booking procedure. Thank you!`;
+📅 *Event Schedule & Venue*
+• *Event Date:* ${bookingDate || "Flexible / To be confirmed"}${bookingLocation.trim() ? `\n• *Location / Venue:* ${bookingLocation.trim()}` : ""}${bookingNotes.trim() ? `\n\n📝 *Special Notes / Song Selection*\n${bookingNotes.trim()}` : ""}
 
+Please share troupe availability, package options, and a customized quotation. Thank you! 🙏`;
+  };
+
+  const handleCopyPreview = () => {
+    navigator.clipboard.writeText(buildWhatsAppMessage());
+    setCopiedPreview(true);
+    setTimeout(() => setCopiedPreview(false), 2000);
+  };
+
+  const handleSendBookingToWhatsApp = () => {
+    if (!clientName.trim() || !clientPhone.trim()) {
+      setBookingError("Please enter your name and primary phone / WhatsApp number so our coordinator can reach you.");
+      return;
+    }
+    setBookingError("");
+    const message = buildWhatsAppMessage();
     const url = `https://wa.me/94763401285?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
     setIsBookingModalOpen(false);
@@ -599,7 +625,73 @@ Please share a customized quotation, troupe availability, and booking procedure.
                   </div>
                 </div>
 
-                {/* 5. Date & Venue */}
+                {/* 5. Client Contact Details */}
+                <div className="p-4 rounded-2xl bg-[#110622] border border-purple-800/60 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-extrabold uppercase tracking-wider text-purple-300">
+                      5. Your Contact Details *
+                    </label>
+                    <span className="text-[10px] text-fuchsia-300/80">For quick coordinator callback</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-purple-300/80 mb-1.5">
+                        Your Name *
+                      </label>
+                      <div className="relative">
+                        <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-fuchsia-400 pointer-events-none" />
+                        <input
+                          type="text"
+                          placeholder="e.g. Kasun Perera"
+                          value={clientName}
+                          onChange={(e) => {
+                            setClientName(e.target.value);
+                            if (bookingError) setBookingError("");
+                          }}
+                          className="w-full bg-[#140728] border border-purple-900/80 focus:border-purple-500 rounded-xl pl-9 pr-3 py-3 text-white text-xs placeholder:text-purple-400/40 focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-purple-300/80 mb-1.5">
+                        Phone / WhatsApp *
+                      </label>
+                      <div className="relative">
+                        <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-emerald-400 pointer-events-none" />
+                        <input
+                          type="tel"
+                          placeholder="e.g. 077 123 4567"
+                          value={clientPhone}
+                          onChange={(e) => {
+                            setClientPhone(e.target.value);
+                            if (bookingError) setBookingError("");
+                          }}
+                          className="w-full bg-[#140728] border border-purple-900/80 focus:border-purple-500 rounded-xl pl-9 pr-3 py-3 text-white text-xs placeholder:text-purple-400/40 focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-purple-300/80 mb-1.5">
+                        2nd Phone (Optional)
+                      </label>
+                      <div className="relative">
+                        <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-purple-400 pointer-events-none" />
+                        <input
+                          type="tel"
+                          placeholder="e.g. 071 987 6543"
+                          value={clientAltPhone}
+                          onChange={(e) => setClientAltPhone(e.target.value)}
+                          className="w-full bg-[#140728] border border-purple-900/80 focus:border-purple-500 rounded-xl pl-9 pr-3 py-3 text-white text-xs placeholder:text-purple-400/40 focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 6. Date & Venue */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-extrabold uppercase tracking-wider text-purple-300 mb-2">
@@ -626,7 +718,7 @@ Please share a customized quotation, troupe availability, and booking procedure.
                   </div>
                 </div>
 
-                {/* 6. Special Requests */}
+                {/* 7. Special Requests */}
                 <div>
                   <label className="block text-xs font-extrabold uppercase tracking-wider text-purple-300 mb-2">
                     Special Notes or Song Selection (Optional)
@@ -639,6 +731,39 @@ Please share a customized quotation, troupe availability, and booking procedure.
                     className="w-full bg-[#140728] border border-purple-900/80 focus:border-purple-500 rounded-xl px-4 py-2.5 text-white text-xs placeholder:text-purple-400/40 focus:outline-none resize-none"
                   />
                 </div>
+
+                {/* Live Interactive WhatsApp Message Preview */}
+                <div className="rounded-2xl bg-[#090314] border border-purple-800/60 overflow-hidden">
+                  <div className="px-4 py-2.5 flex items-center justify-between bg-[#110622]">
+                    <button
+                      type="button"
+                      onClick={() => setShowMessagePreview((prev) => !prev)}
+                      className="text-[11px] font-extrabold uppercase tracking-wider text-purple-200 hover:text-white flex items-center gap-2 cursor-pointer"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>{showMessagePreview ? "Hide WhatsApp Message Preview" : "Preview WhatsApp Message"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCopyPreview}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-950 border border-purple-700/50 text-[10px] font-bold text-purple-200 hover:text-white cursor-pointer"
+                    >
+                      {copiedPreview ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                      <span>{copiedPreview ? "Copied!" : "Copy Text"}</span>
+                    </button>
+                  </div>
+                  {showMessagePreview && (
+                    <pre className="p-4 text-[11px] text-purple-100/90 font-sans whitespace-pre-wrap leading-relaxed border-t border-purple-900/50 max-h-48 overflow-y-auto">
+                      {buildWhatsAppMessage()}
+                    </pre>
+                  )}
+                </div>
+
+                {bookingError && (
+                  <p className="text-xs font-semibold text-red-300 bg-red-950/70 border border-red-500/40 rounded-xl px-4 py-2.5">
+                    {bookingError}
+                  </p>
+                )}
               </div>
 
               {/* Modal Footer / WhatsApp Send CTA */}
