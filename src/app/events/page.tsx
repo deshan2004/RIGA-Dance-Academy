@@ -181,23 +181,23 @@ export default function EventsPage() {
     const categoryTitle = activeConfig.title;
     const stylesText = selectedStyles.length > 0 ? selectedStyles.join(", ") : "All Genres";
 
-    return `✨ *RIGA DANCE TROUPE & ACADEMY* ✨
+    return `*RIGA DANCE TROUPE & ACADEMY*
 _New Performance / Choreography Inquiry_
 
-👤 *Client Details*
+▸ *Client Details*
 • *Name:* ${clientName.trim() || "Not provided"}
 • *Phone / WhatsApp:* ${clientPhone.trim() || "Not provided"}${clientAltPhone.trim() ? `\n• *Alternative Phone:* ${clientAltPhone.trim()}` : ""}
 
-🎭 *Selected Package*
+▸ *Selected Package*
 • *Event Type:* ${categoryTitle}
 • *Troupe Size:* ${bookingDancers}
 • *Show / Routine:* ${bookingActs}
 • *Dance Styles:* ${stylesText}
 
-📅 *Event Schedule & Venue*
-• *Event Date:* ${bookingDate || "Flexible / To be confirmed"}${bookingLocation.trim() ? `\n• *Location / Venue:* ${bookingLocation.trim()}` : ""}${bookingNotes.trim() ? `\n\n📝 *Special Notes / Song Selection*\n${bookingNotes.trim()}` : ""}
+▸ *Event Schedule & Venue*
+• *Event Date:* ${bookingDate || "Flexible / To be confirmed"}${bookingLocation.trim() ? `\n• *Location / Venue:* ${bookingLocation.trim()}` : ""}${bookingNotes.trim() ? `\n\n▸ *Special Notes / Song Selection*\n${bookingNotes.trim()}` : ""}
 
-Please share troupe availability, package options, and a customized quotation. Thank you! 🙏`;
+Please share troupe availability, package options, and a customized quotation. Thank you!`;
   };
 
   const handleSendBookingToWhatsApp = () => {
