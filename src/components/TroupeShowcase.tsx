@@ -136,39 +136,6 @@ function StyleDetailCard({ style, className = "" }: { style: TroupeStyle; classN
   );
 }
 
-function AnimatedStatValue({
-  value,
-  fallbackValue = "100+",
-  delay = 0,
-}: {
-  value: string;
-  fallbackValue?: string;
-  delay?: number;
-}) {
-  const trimmed = value.trim();
-  const isUnset = trimmed === "" || trimmed === "0";
-  const displayText = isUnset ? fallbackValue : trimmed;
-
-  return (
-    <span className="inline-block [perspective:800px]">
-      <motion.span
-        key={displayText}
-        initial={{ opacity: 0, rotateX: -85, y: -12, scale: 0.9 }}
-        whileInView={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{
-          duration: 0.75,
-          delay,
-          ease: [0.16, 1, 0.3, 1],
-        }}
-        className="inline-block [transform-style:preserve-3d] origin-center"
-      >
-        {displayText}
-      </motion.span>
-    </span>
-  );
-}
-
 export default function TroupeShowcase() {
   const [selectedStyle, setSelectedStyle] = useState(troupeStyles[0]);
   const [mobileExpanded, setMobileExpanded] = useState(true);
@@ -322,12 +289,8 @@ export default function TroupeShowcase() {
               <div className="w-8 h-8 rounded-full bg-purple-950 border border-purple-500/40 mx-auto mb-3 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
                 <Flame className="w-4 h-4" />
               </div>
-              <h4 className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-200 to-purple-400 mb-2 tracking-tight drop-shadow-[0_0_15px_rgba(192,132,252,0.4)] tabular-nums">
-                <AnimatedStatValue
-                  value={stat.value}
-                  fallbackValue={["120+", "25+", "150+", "15+"][index] ?? "100+"}
-                  delay={index * 0.1}
-                />
+              <h4 className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-200 to-purple-400 mb-2 tracking-tight drop-shadow-[0_0_15px_rgba(192,132,252,0.4)]">
+                {stat.value}
               </h4>
               <p className="text-[11px] uppercase font-extrabold tracking-widest text-purple-300/80">
                 {stat.label}
