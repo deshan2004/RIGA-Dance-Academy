@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, Clock, ShoppingBag, Phone } from "lucide-react";
+import LaunchingSoonVideo from "@/components/LaunchingSoonVideo";
 
 const FACEBOOK_URL = "https://www.facebook.com/share/1ENqZhw4yo/?mibextid=wwXIfr";
 
@@ -48,6 +49,8 @@ export default function RentalsPage() {
           <p className="text-purple-200/80 text-sm sm:text-base font-light leading-relaxed max-w-xl mb-8">
             We are curating an exclusive high-end performance wardrobe and prop rental catalog for dancers, troupes, and video productions. Stay tuned for our upcoming grand launch!
           </p>
+
+          <LaunchingSoonVideo label="Costume & Stage Wardrobe Preview" />
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-lg mb-6">
             <a

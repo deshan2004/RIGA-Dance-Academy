@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, Clapperboard, Clock, Phone } from "lucide-react";
+import LaunchingSoonVideo from "@/components/LaunchingSoonVideo";
 
 const FACEBOOK_URL = "https://www.facebook.com/share/1ENqZhw4yo/?mibextid=wwXIfr";
 
@@ -48,6 +49,8 @@ export default function ProductionsPage() {
           <p className="text-purple-200/80 text-sm sm:text-base font-light leading-relaxed max-w-xl mb-8">
             Our film choreography, music video direction, and grand concert production services will be introduced soon. Get ready for breathtaking dance cinema!
           </p>
+
+          <LaunchingSoonVideo label="RIGA Media & Productions Preview" />
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-xl mb-6">
             <a

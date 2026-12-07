@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Flame, MessageCircle, Music, Phone, Sparkles } from "lucide-react";
+import LaunchingSoonVideo from "@/components/LaunchingSoonVideo";
 
 const FACEBOOK_URL = "https://www.facebook.com/share/1ENqZhw4yo/?mibextid=wwXIfr";
 
@@ -75,6 +76,8 @@ export default function AcademyComingSoonPage() {
             Drop us a quick message on WhatsApp to join the priority list — or book the{" "}
             <span className="text-white font-semibold">RIGA Dance Troupe</span> for your upcoming event right now.
           </p>
+
+          <LaunchingSoonVideo label="RIGA Academy & Troupe Preview" />
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-6">
             <a
