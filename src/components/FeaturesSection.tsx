@@ -6,23 +6,23 @@ import { Star, Trophy, Users, Heart } from "lucide-react";
 const features = [
   {
     icon: <Star className="w-8 h-8 text-purple-400" />,
-    title: "Expert Instructors",
-    description: "Learn from internationally recognized professional dancers with years of industry experience.",
+    title: "Pro Choreographers & Dancers",
+    description: "Work with seasoned Sri Lankan stage performers and creative choreographers with years of live show experience.",
   },
   {
     icon: <Users className="w-8 h-8 text-purple-400" />,
-    title: "Small Class Sizes",
-    description: "Get personalized attention with limited student numbers to ensure your rapid progression.",
+    title: "Custom Event Productions",
+    description: "Tailored choreography for weddings, corporate events, concerts, and music videos — crafted around your theme.",
   },
   {
     icon: <Trophy className="w-8 h-8 text-purple-400" />,
-    title: "Premium Facilities",
-    description: "Train in our state-of-the-art studios equipped with sprung floors and professional sound systems.",
+    title: "Full Costumes, Props & Fire",
+    description: "Complete stage-ready wardrobe, traditional drums, fire lighting, and show props managed end-to-end.",
   },
   {
     icon: <Heart className="w-8 h-8 text-purple-400" />,
-    title: "Inclusive Community",
-    description: "Join a supportive family of passionate dancers who will encourage you every step of the way.",
+    title: "Passionate Dance Family",
+    description: "A supportive creative community uniting Sri Lankan cultural heritage, modern street styles, and stage excellence.",
   },
 ];
 
@@ -44,7 +44,7 @@ export default function FeaturesSection() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl md:text-5xl font-extrabold text-white mb-4"
           >
-            Why Choose <span className="text-metallic-purple">RIGA Troupe &amp; Academy</span>
+            Why Choose <span className="text-metallic-purple">RIGA Dance Troupe &amp; Academy</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 16 }}
