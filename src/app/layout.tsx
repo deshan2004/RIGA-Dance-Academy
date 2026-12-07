@@ -19,44 +19,42 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "RIGA Dance Academy | Premier Dance Education in Sri Lanka",
-    template: "%s | RIGA Dance Academy",
+    default: "RIGA Dance Troupe and Academy | Battaramulla, Sri Lanka",
+    template: "%s | RIGA Dance Troupe and Academy",
   },
   description:
-    "Sri Lanka's premier dance academy. Master Traditional Kandyan, Hip-Hop, Classical Ballet, Contemporary, and Commercial dance styles with world-class instructors in Battaramulla, Sri Lanka.",
+    "RIGA Dance Troupe and Academy in Battaramulla, Sri Lanka. Book our elite performance troupe for weddings, corporate events, concerts & music videos, or explore upcoming dance programs.",
   keywords: [
+    "RIGA Dance Troupe and Academy",
+    "RIGA Dance Troupe",
     "RIGA Dance Academy",
+    "Dance Troupe Sri Lanka",
     "Dance Academy Sri Lanka",
-    "Dance Classes Battaramulla",
-    "Dance Classes Colombo",
     "Dance Studio Battaramulla",
-    "Kandyan Dance Lessons",
-    "Hip Hop Dance Classes Sri Lanka",
-    "Contemporary Dance Academy",
-    "Classical Dance Sri Lanka",
-    "Dance Studio Rental Battaramulla",
     "Wedding Dance Choreography Sri Lanka",
-    "Kids Dance Academy Battaramulla",
+    "Traditional Kandyan Fusion",
+    "Hip Hop Dance Sri Lanka",
+    "Contemporary Dance Sri Lanka",
     "RIGA Crew",
   ],
-  authors: [{ name: "RIGA Dance Academy", url: "https://rigadance.com" }],
-  creator: "RIGA Dance Academy",
-  publisher: "RIGA Dance Academy",
+  authors: [{ name: "RIGA Dance Troupe and Academy", url: "https://rigadance.com" }],
+  creator: "RIGA Dance Troupe and Academy",
+  publisher: "RIGA Dance Troupe and Academy",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "RIGA Dance Academy | Premier Dance Education in Sri Lanka",
+    title: "RIGA Dance Troupe and Academy | Battaramulla, Sri Lanka",
     description:
-      "Transform your passion into movement. Join Sri Lanka's leading dance academy for Kandyan, Hip-Hop, Contemporary, and Classical styles.",
+      "Premier Sri Lankan dance troupe and training studio in Battaramulla. Live stage performances, custom choreography, costume rentals, and dance education.",
     url: "/",
-    siteName: "RIGA Dance Academy",
+    siteName: "RIGA Dance Troupe and Academy",
     images: [
       {
         url: "/images/riga-transparent.png",
         width: 1200,
         height: 630,
-        alt: "RIGA Dance Academy - Elevating Dance in Sri Lanka",
+        alt: "RIGA Dance Troupe and Academy - Battaramulla, Sri Lanka",
       },
     ],
     locale: "en_US",
@@ -64,9 +62,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "RIGA Dance Academy | Premier Dance Education in Sri Lanka",
+    title: "RIGA Dance Troupe and Academy | Battaramulla, Sri Lanka",
     description:
-      "Transform your passion into movement. Join Sri Lanka's leading dance academy for Kandyan, Hip-Hop, Contemporary, and Classical styles.",
+      "Premier Sri Lankan dance troupe and training studio in Battaramulla. Live stage performances, custom choreography, and dance education.",
     images: ["/images/riga-transparent.png"],
   },
   robots: {
