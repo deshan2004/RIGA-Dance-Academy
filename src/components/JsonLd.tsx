@@ -38,7 +38,7 @@ export default function JsonLd() {
         },
         priceRange: "$$",
         sameAs: [
-          "https://facebook.com",
+          "https://www.facebook.com/share/1ENqZhw4yo/?mibextid=wwXIfr",
           "https://instagram.com",
           "https://wa.me/94763401285",
         ],

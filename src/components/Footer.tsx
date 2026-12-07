@@ -35,7 +35,7 @@ const Footer = () => {
             <div className="flex items-center gap-3 pt-1">
               {/* Facebook */}
               <a 
-                href="https://facebook.com" 
+                href="https://www.facebook.com/share/1ENqZhw4yo/?mibextid=wwXIfr" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 title="Follow us on Facebook"
