@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Trophy, ArrowRight, CheckCircle2, Flame, Sparkles } from "lucide-react";
 import Link from "next/link";
 
@@ -134,6 +134,70 @@ function StyleDetailCard({ style, className = "" }: { style: TroupeStyle; classN
       </div>
     </motion.div>
   );
+}
+
+function AnimatedStatValue({
+  value,
+  maxDemo = 99,
+  phaseOffset = 0,
+}: {
+  value: string;
+  maxDemo?: number;
+  phaseOffset?: number;
+}) {
+  const trimmed = value.trim();
+  const isUnset = trimmed === "" || trimmed === "0";
+  const numericMatch = trimmed.match(/^(\d+)(.*)$/);
+  const targetNum = numericMatch ? parseInt(numericMatch[1], 10) : 0;
+  const suffix = numericMatch ? numericMatch[2] : "";
+
+  const [displayValue, setDisplayValue] = useState<string>(isUnset ? "0" : trimmed);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+
+    if (isUnset) {
+      const startTime = performance.now();
+      const tick = (now: number) => {
+        const elapsed = (now - startTime) / 1000;
+        const wave = (Math.sin(elapsed * 1.4 + phaseOffset) + 1) / 2;
+        const current = Math.round(wave * maxDemo);
+        setDisplayValue(String(current));
+        rafRef.current = requestAnimationFrame(tick);
+      };
+      rafRef.current = requestAnimationFrame(tick);
+      return () => {
+        if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      };
+    }
+
+    if (!numericMatch) {
+      setDisplayValue(trimmed);
+      return;
+    }
+
+    const duration = 1200;
+    const startTime = performance.now();
+    const tick = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * targetNum);
+      setDisplayValue(`${current}${suffix}`);
+      if (progress < 1) {
+        rafRef.current = requestAnimationFrame(tick);
+      }
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, [isUnset, trimmed, targetNum, suffix, maxDemo, phaseOffset]);
+
+  return <>{displayValue}</>;
 }
 
 export default function TroupeShowcase() {
@@ -289,8 +353,12 @@ export default function TroupeShowcase() {
               <div className="w-8 h-8 rounded-full bg-purple-950 border border-purple-500/40 mx-auto mb-3 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
                 <Flame className="w-4 h-4" />
               </div>
-              <h4 className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-200 to-purple-400 mb-2 tracking-tight drop-shadow-[0_0_15px_rgba(192,132,252,0.4)]">
-                {stat.value}
+              <h4 className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-200 to-purple-400 mb-2 tracking-tight drop-shadow-[0_0_15px_rgba(192,132,252,0.4)] tabular-nums">
+                <AnimatedStatValue
+                  value={stat.value}
+                  maxDemo={[120, 30, 150, 18][index] ?? 99}
+                  phaseOffset={index * 0.9}
+                />
               </h4>
               <p className="text-[11px] uppercase font-extrabold tracking-widest text-purple-300/80">
                 {stat.label}

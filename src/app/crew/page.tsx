@@ -65,30 +65,32 @@ export default function CrewPage() {
                 Talk directly with our troupe coordinator for urgent performance dates, package rates, and custom choreography.
               </p>
             </div>
-            <div className="flex flex-wrap sm:flex-nowrap gap-3 pt-2">
+            <div className="flex flex-col gap-2.5 pt-2">
               <a
                 href="https://wa.me/94763401285?text=Hello%20RIGA%20Dance%20Academy,%20I%20would%20like%20to%20hire/inquire%20about%20the%20Pro%20Dance%20Crew."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(37,211,102,0.4)] hover:scale-[1.02]"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(37,211,102,0.4)] hover:scale-[1.01]"
               >
-                <MessageSquare className="w-4 h-4" />
-                Chat WhatsApp
+                <MessageSquare className="w-4 h-4 shrink-0" />
+                <span>Chat WhatsApp</span>
               </a>
-              <a
-                href="tel:+94763401285"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-700/50 text-purple-200 hover:text-white font-bold text-xs uppercase tracking-wider transition-all hover:scale-[1.02]"
-              >
-                <Phone className="w-4 h-4 text-emerald-400" />
-                +94 76 340 1285
-              </a>
-              <a
-                href="tel:+94762857503"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-700/50 text-purple-200 hover:text-white font-bold text-xs uppercase tracking-wider transition-all hover:scale-[1.02]"
-              >
-                <Phone className="w-4 h-4 text-emerald-400" />
-                +94 76 285 7503
-              </a>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <a
+                  href="tel:+94763401285"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-700/50 text-purple-200 hover:text-white font-bold text-xs tracking-wider transition-all hover:scale-[1.01] whitespace-nowrap"
+                >
+                  <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>+94 76 340 1285</span>
+                </a>
+                <a
+                  href="tel:+94762857503"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-700/50 text-purple-200 hover:text-white font-bold text-xs tracking-wider transition-all hover:scale-[1.01] whitespace-nowrap"
+                >
+                  <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>+94 76 285 7503</span>
+                </a>
+              </div>
             </div>
           </div>
 
