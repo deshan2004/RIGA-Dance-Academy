@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     siteName: "RIGA Dance Troupe and Academy",
     images: [
       {
-        url: "/images/riga-transparent.png",
+        url: "/images/og-preview.png",
         width: 1200,
         height: 630,
         alt: "RIGA Dance Troupe and Academy - Battaramulla, Sri Lanka",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     title: "RIGA Dance Troupe and Academy | Battaramulla, Sri Lanka",
     description:
       "Premier Sri Lankan dance troupe and training studio in Battaramulla. Live stage performances, custom choreography, and dance education.",
-    images: ["/images/riga-transparent.png"],
+    images: ["/images/og-preview.png"],
   },
   robots: {
     index: true,
