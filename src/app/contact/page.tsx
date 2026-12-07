@@ -127,9 +127,12 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="text-white font-medium mb-1">Phone Number</h3>
-                    <p className="text-gray-400">
+                    <p className="text-gray-400 flex flex-col space-y-1">
                       <a href="tel:+94763401285" className="hover:text-purple-300 transition-colors">
                         +94 (76) 340 1285
+                      </a>
+                      <a href="tel:+94762857503" className="hover:text-purple-300 transition-colors">
+                        +94 (76) 285 7503
                       </a>
                     </p>
                   </div>

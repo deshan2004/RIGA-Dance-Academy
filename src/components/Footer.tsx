@@ -122,11 +122,16 @@ const Footer = () => {
                 <MapPin className="w-5 h-5 text-fuchsia-400 flex-shrink-0 mt-0.5" />
                 <span>Battaramulla, Sri Lanka</span>
               </li>
-              <li className="flex items-center space-x-3 text-purple-200/70">
-                <Phone className="w-5 h-5 text-fuchsia-400 flex-shrink-0" />
-                <a href="tel:+94763401285" className="hover:text-fuchsia-300 transition-colors font-medium">
-                  +94 (76) 340 1285
-                </a>
+              <li className="flex items-start space-x-3 text-purple-200/70">
+                <Phone className="w-5 h-5 text-fuchsia-400 flex-shrink-0 mt-0.5" />
+                <div className="flex flex-col space-y-1">
+                  <a href="tel:+94763401285" className="hover:text-fuchsia-300 transition-colors font-medium">
+                    +94 (76) 340 1285
+                  </a>
+                  <a href="tel:+94762857503" className="hover:text-fuchsia-300 transition-colors font-medium">
+                    +94 (76) 285 7503
+                  </a>
+                </div>
               </li>
               <li className="flex items-center space-x-3 text-purple-200/70">
                 <Mail className="w-5 h-5 text-fuchsia-400 flex-shrink-0" />

@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
 import { Trophy, ArrowRight, CheckCircle2, Flame, Sparkles } from "lucide-react";
 import Link from "next/link";
 
@@ -138,67 +138,53 @@ function StyleDetailCard({ style, className = "" }: { style: TroupeStyle; classN
 
 function AnimatedStatValue({
   value,
-  maxDemo = 99,
-  phaseOffset = 0,
+  demoSteps = ["100+", "125+", "150+"],
+  intervalMs = 2400,
+  delayMs = 0,
 }: {
   value: string;
-  maxDemo?: number;
-  phaseOffset?: number;
+  demoSteps?: string[];
+  intervalMs?: number;
+  delayMs?: number;
 }) {
   const trimmed = value.trim();
   const isUnset = trimmed === "" || trimmed === "0";
-  const numericMatch = trimmed.match(/^(\d+)(.*)$/);
-  const targetNum = numericMatch ? parseInt(numericMatch[1], 10) : 0;
-  const suffix = numericMatch ? numericMatch[2] : "";
-
-  const [displayValue, setDisplayValue] = useState<string>(isUnset ? "0" : trimmed);
-  const rafRef = useRef<number | null>(null);
+  const [stepIndex, setStepIndex] = useState(0);
 
   useEffect(() => {
-    if (rafRef.current !== null) {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    }
+    if (!isUnset) return;
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+    const timeoutId = setTimeout(() => {
+      setStepIndex((prev) => (prev + 1) % demoSteps.length);
+      intervalId = setInterval(() => {
+        setStepIndex((prev) => (prev + 1) % demoSteps.length);
+      }, intervalMs);
+    }, delayMs);
 
-    if (isUnset) {
-      const startTime = performance.now();
-      const tick = (now: number) => {
-        const elapsed = (now - startTime) / 1000;
-        // Smooth sine wave oscillating up and down between 1 and maxDemo
-        const wave = (Math.sin(elapsed * 1.4 + phaseOffset) + 1) / 2;
-        const current = Math.round(wave * maxDemo);
-        setDisplayValue(String(current));
-        rafRef.current = requestAnimationFrame(tick);
-      };
-      rafRef.current = requestAnimationFrame(tick);
-      return () => {
-        if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-      };
-    }
-
-    if (!numericMatch) {
-      setDisplayValue(trimmed);
-      return;
-    }
-
-    const duration = 1200;
-    const startTime = performance.now();
-    const tick = (now: number) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(eased * targetNum);
-      setDisplayValue(`${current}${suffix}`);
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(tick);
-      }
-    };
-    rafRef.current = requestAnimationFrame(tick);
     return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      clearTimeout(timeoutId);
+      if (intervalId) clearInterval(intervalId);
     };
-  }, [isUnset, trimmed, targetNum, suffix, maxDemo, phaseOffset]);
+  }, [isUnset, demoSteps.length, intervalMs, delayMs]);
 
-  return <>{displayValue}</>;
+  const activeText = isUnset ? demoSteps[stepIndex] : trimmed;
+
+  return (
+    <span className="relative inline-flex items-center justify-center overflow-hidden min-h-[1.15em]">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={activeText}
+          initial={{ y: -28, opacity: 0, filter: "blur(6px)" }}
+          animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+          exit={{ y: 28, opacity: 0, filter: "blur(6px)" }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="inline-block"
+        >
+          {activeText}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
 }
 
 export default function TroupeShowcase() {
@@ -357,8 +343,15 @@ export default function TroupeShowcase() {
               <h4 className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-200 to-purple-400 mb-2 tracking-tight drop-shadow-[0_0_15px_rgba(192,132,252,0.4)] tabular-nums">
                 <AnimatedStatValue
                   value={stat.value}
-                  maxDemo={[120, 30, 150, 18][index] ?? 99}
-                  phaseOffset={index * 0.9}
+                  demoSteps={
+                    [
+                      ["120+", "140+", "165+"],
+                      ["25+", "30+", "35+"],
+                      ["150+", "175+", "200+"],
+                      ["15+", "18+", "22+"],
+                    ][index] ?? ["50+", "75+", "100+"]
+                  }
+                  delayMs={index * 450}
                 />
               </h4>
               <p className="text-[11px] uppercase font-extrabold tracking-widest text-purple-300/80">

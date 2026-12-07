@@ -82,6 +82,13 @@ export default function CrewPage() {
                 <Phone className="w-4 h-4 text-emerald-400" />
                 +94 76 340 1285
               </a>
+              <a
+                href="tel:+94762857503"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-700/50 text-purple-200 hover:text-white font-bold text-xs uppercase tracking-wider transition-all hover:scale-[1.02]"
+              >
+                <Phone className="w-4 h-4 text-emerald-400" />
+                +94 76 285 7503
+              </a>
             </div>
           </div>
 
