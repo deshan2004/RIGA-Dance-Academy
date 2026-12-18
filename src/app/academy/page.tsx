@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Flame, MessageCircle, Music, Phone, Sparkles } f
 import LaunchingSoonVideo from "@/components/LaunchingSoonVideo";
 
 const FACEBOOK_URL = "https://www.facebook.com/share/1CutVhHXyT/?mibextid=wwXIfr";
+const TIKTOK_URL = "https://www.tiktok.com/@rigadancetroupe?_r=1&_t=ZS-9CJ6l2D7ufX";
 
 export default function AcademyComingSoonPage() {
   const whatsappHref =
@@ -79,7 +80,7 @@ export default function AcademyComingSoonPage() {
 
           <LaunchingSoonVideo label="RIGA Academy & Troupe Preview" />
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-6">
+          <div className="flex flex-wrap items-center justify-center gap-3.5 mb-6">
             <a
               href={whatsappHref}
               target="_blank"
@@ -90,18 +91,6 @@ export default function AcademyComingSoonPage() {
               <span>Notify Me on WhatsApp</span>
             </a>
 
-            <a
-              href={FACEBOOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#1877F2] to-purple-700 hover:from-[#166fe5] hover:to-fuchsia-600 text-white font-extrabold text-xs uppercase tracking-widest shadow-[0_0_25px_rgba(24,119,242,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all"
-            >
-              <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
-              </svg>
-              <span>View Facebook Page</span>
-            </a>
-
             <Link
               href="/events"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-purple-700 via-fuchsia-600 to-purple-800 hover:from-purple-600 hover:to-fuchsia-500 text-white font-extrabold text-xs uppercase tracking-widest shadow-[0_0_25px_rgba(168,85,247,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all border border-purple-300/40"
@@ -109,6 +98,33 @@ export default function AcademyComingSoonPage() {
               <span>Book Dance Troupe</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
+
+            <div className="flex items-center gap-2.5">
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Follow us on Facebook"
+                aria-label="Follow us on Facebook"
+                className="w-12 h-12 rounded-full bg-[#140924] border border-purple-700/60 flex items-center justify-center text-purple-200 hover:text-white hover:bg-[#1877F2] hover:border-[#1877F2] hover:shadow-[0_0_20px_rgba(24,119,242,0.65)] transition-all hover:scale-110"
+              >
+                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+              </a>
+              <a
+                href={TIKTOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Follow us on TikTok"
+                aria-label="Follow us on TikTok"
+                className="w-12 h-12 rounded-full bg-[#140924] border border-purple-700/60 flex items-center justify-center text-purple-200 hover:text-white hover:bg-black hover:border-[#25F4EE] hover:shadow-[0_0_20px_rgba(254,44,85,0.65)] transition-all hover:scale-110"
+              >
+                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-purple-900/50">
