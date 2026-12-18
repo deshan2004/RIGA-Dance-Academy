@@ -38,8 +38,8 @@ export default function JsonLd() {
         },
         priceRange: "$$",
         sameAs: [
-          "https://www.facebook.com/share/1ENqZhw4yo/?mibextid=wwXIfr",
-          "https://instagram.com",
+          "https://www.facebook.com/share/1CutVhHXyT/?mibextid=wwXIfr",
+          "https://www.tiktok.com/@rigadancetroupe?_r=1&_t=ZS-9CJ6l2D7ufX",
           "https://wa.me/94763401285",
         ],
       },

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Clock, ShoppingBag, Phone } from "lucide-react";
 import LaunchingSoonVideo from "@/components/LaunchingSoonVideo";
 
-const FACEBOOK_URL = "https://www.facebook.com/share/1ENqZhw4yo/?mibextid=wwXIfr";
+const FACEBOOK_URL = "https://www.facebook.com/share/1CutVhHXyT/?mibextid=wwXIfr";
 
 export default function RentalsPage() {
   return (
